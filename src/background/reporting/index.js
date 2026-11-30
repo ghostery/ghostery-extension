@@ -69,6 +69,10 @@ OptionsObserver.addListener('terms', async function reporting(terms) {
   } else {
     try {
       urlReporter.unload();
+    } catch (e) {
+      console.error(e);
+    }
+    try {
       webRequestReporter?.unload();
     } catch (e) {
       console.error(e);
