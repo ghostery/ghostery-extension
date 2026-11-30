@@ -52,8 +52,37 @@ if (isWebkit()) {
   });
 }
 
+const WTM_CONTENT_SCRIPT_ID = 'whotracksme';
+
+// The content script sends a message on every mousedown, which the request
+// reporter uses to recognize clicks. It is registered only while the request
+// reporter runs, so clicks don't wake up the service worker for nothing.
+async function updateContentScript(enabled) {
+  const [registered] = await chrome.scripting.getRegisteredContentScripts({
+    ids: [WTM_CONTENT_SCRIPT_ID],
+  });
+
+  if (enabled === !!registered) return;
+
+  if (enabled) {
+    await chrome.scripting.registerContentScripts([
+      {
+        id: WTM_CONTENT_SCRIPT_ID,
+        js: ['/content_scripts/whotracksme.js'],
+        matches: ['http://*/*', 'https://*/*'],
+        runAt: 'document_start',
+        persistAcrossSessions: true,
+      },
+    ]);
+  } else {
+    await chrome.scripting.unregisterContentScripts({ ids: [WTM_CONTENT_SCRIPT_ID] });
+  }
+}
+
 OptionsObserver.addListener('terms', async function reporting(terms) {
-  if (terms && __CHROMIUM__ && !(await store.resolve(ManagedConfig)).disableOnboarding) {
+  const enabled = terms && __CHROMIUM__ && !(await store.resolve(ManagedConfig)).disableOnboarding;
+
+  if (enabled) {
     webRequestReporter?.init().catch((e) => {
       console.warn(
         'Failed to initialize request reporting. Leaving the module disabled and continue.',
@@ -74,6 +103,10 @@ OptionsObserver.addListener('terms', async function reporting(terms) {
       console.error(e);
     }
   }
+
+  await updateContentScript(enabled && !!webRequestReporter).catch((e) => {
+    console.warn('Failed to update the WhoTracks.Me content script', e);
+  });
 });
 
 // Debug tools
