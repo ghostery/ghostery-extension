@@ -32,6 +32,16 @@ const setup = asyncSetup('telemetry', [
       await saveStorage(metrics);
     }
 
+    // The install type does not change after installation, so it is read once and cached.
+    // Safari does not support the management API, so it stays unset there.
+    if (!metrics.installType && chrome.management?.getSelf) {
+      const self = await chrome.management.getSelf().catch(() => undefined);
+      if (self?.installType) {
+        metrics.installType = self.installType;
+        await saveStorage(metrics);
+      }
+    }
+
     runner = new Metrics({
       METRICS_BASE_URL: __DEBUG__ ? 'https://staging-d.ghostery.com' : 'https://d.ghostery.com',
       EXTENSION_VERSION: version,
