@@ -204,6 +204,8 @@ export default class Metrics {
       buildQueryPair('bv', browserInfo.version) +
       // Date of install (former install_date)
       buildQueryPair('id', this.storage.installDate) +
+      // Install type from management.getSelf(), empty if not supported by the platform (Safari)
+      buildQueryPair('it', this.storage.installType || '') +
       // ZAP mode (0 = default, 1 = zap, 2 = default + touched, 3 = zap + touched)
       buildQueryPair(
         'zap',
