@@ -2,10 +2,5 @@ import { recordMouseDown } from '@whotracksme/reporting/reporting/src/request/co
 
 window.addEventListener('mousedown', (ev) => {
   const { event, context, href } = recordMouseDown(ev);
-  chrome.runtime.sendMessage({
-    action: 'mousedown',
-    event,
-    context,
-    href,
-  });
+  chrome.runtime.sendMessage({ action: 'mousedown', event, context, href });
 });
