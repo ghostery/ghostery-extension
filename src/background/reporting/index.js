@@ -52,31 +52,23 @@ if (isWebkit()) {
   });
 }
 
-const WTM_CONTENT_SCRIPT_ID = 'whotracksme';
+// Reports clicks to the request reporter (see webrequest-reporter.js).
+// Registered only while reporting is on, so that clicks don't wake up
+// the background for nothing.
+const CLICK_CONTENT_SCRIPT = {
+  id: 'whotracksme',
+  js: ['/content_scripts/whotracksme.js'],
+  matches: ['http://*/*', 'https://*/*'],
+  runAt: 'document_start',
+  persistAcrossSessions: true,
+};
 
-// The content script sends a message on every mousedown, which the request
-// reporter uses to recognize clicks. It is registered only while the request
-// reporter runs, so clicks don't wake up the service worker for nothing.
-async function updateContentScript(enabled) {
-  const [registered] = await chrome.scripting.getRegisteredContentScripts({
-    ids: [WTM_CONTENT_SCRIPT_ID],
-  });
+async function setContentScript(script, enabled) {
+  const ids = [script.id];
+  const [registered] = await chrome.scripting.getRegisteredContentScripts({ ids });
 
-  if (enabled === !!registered) return;
-
-  if (enabled) {
-    await chrome.scripting.registerContentScripts([
-      {
-        id: WTM_CONTENT_SCRIPT_ID,
-        js: ['/content_scripts/whotracksme.js'],
-        matches: ['http://*/*', 'https://*/*'],
-        runAt: 'document_start',
-        persistAcrossSessions: true,
-      },
-    ]);
-  } else {
-    await chrome.scripting.unregisterContentScripts({ ids: [WTM_CONTENT_SCRIPT_ID] });
-  }
+  if (enabled && !registered) await chrome.scripting.registerContentScripts([script]);
+  if (!enabled && registered) await chrome.scripting.unregisterContentScripts({ ids });
 }
 
 OptionsObserver.addListener('terms', async function reporting(terms) {
@@ -104,7 +96,7 @@ OptionsObserver.addListener('terms', async function reporting(terms) {
     }
   }
 
-  await updateContentScript(enabled && !!webRequestReporter).catch((e) => {
+  await setContentScript(CLICK_CONTENT_SCRIPT, enabled && webRequestReporter).catch((e) => {
     console.warn('Failed to update the WhoTracks.Me content script', e);
   });
 });
