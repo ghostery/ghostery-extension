@@ -1349,6 +1349,9 @@
   "you_zap_ads_away__one_site_at_a_time__one_button__one_page__and_you_build_your_own_ad_free_list_": {
     "message": "Bạn loại bỏ quảng cáo, từng trang một. Một nút, một trang, và bạn tự tạo danh sách không quảng cáo của riêng mình."
   },
+  "your_browser_is_ad_free_now": {
+    "message": "Trình duyệt của bạn giờ đã không còn quảng cáo"
+  },
   "your_browser_privacy_report": {
     "message": "Báo cáo quyền riêng tư trình duyệt của bạn"
   },
