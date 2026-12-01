@@ -26,9 +26,9 @@ fileprivate enum Constants {
 
 fileprivate enum Strings {
   // You can translate your strings here
-  static let title = String(localized: "Hundreds of contributors are building the Ghostery Privacy Suite with us", comment: "Ghostery Privacy Suite is the name of all Ghostery’s products")
-  static let description = String(localized: "Receiving all this help is crucial to Ghostery’s existence. We welcome everyone to our growing community!")
-  static let share = String(localized: "Spread the word:", comment: "Shown above the buttons sharing Ghostery")
+  static let title = String(localized: "Help more people browse without ads and trackers", comment: "Title of the dialog with the ways to share Ghostery")
+  static let description = String(localized: "Every share helps Ghostery reach new people and stay free and independent.", comment: "Below “Help more people browse without ads and trackers”")
+  static let share = String(localized: "Share via", comment: "Shown above the buttons sharing Ghostery on Facebook, X, LinkedIn and in other ways")
   static let shareOnFacebook = String(localized: "Share on Facebook")
   static let shareOnX = String(localized: "Share on X", comment: "X is the social network formerly known as Twitter")
   static let shareOnLinkedin = String(localized: "Share on LinkedIn")
@@ -66,7 +66,7 @@ fileprivate struct SpreadTheWordLayout: PlatformLayout {
     imageWidth: 400,
     imageHeight: 240,
     imageBottomPadding: 39,
-    textWidth: 423,
+    textWidth: 325,
     titleStyle: .headlineS,
     descriptionStyle: .bodyM,
     shareTopPadding: 16,
@@ -80,7 +80,7 @@ fileprivate struct SpreadTheWordLayout: PlatformLayout {
     imageWidth: 320,
     imageHeight: 192,
     imageBottomPadding: 32,
-    textWidth: 331,
+    textWidth: 327,
     titleStyle: .headlineS,
     descriptionStyle: .bodyM,
     shareTopPadding: 32,
@@ -93,7 +93,7 @@ fileprivate struct SpreadTheWordLayout: PlatformLayout {
     imageWidth: 400,
     imageHeight: 240,
     imageBottomPadding: 48,
-    textWidth: 453,
+    textWidth: 400,
     titleStyle: .headlineM,
     descriptionStyle: .bodyL,
     shareTopPadding: 32,
@@ -124,10 +124,6 @@ fileprivate enum URLs {
 }
 
 struct SpreadTheWordDialog: View {
-  /// Below the title, and on the card of the Contribute section opening
-  /// the dialog
-  nonisolated static let description = Strings.description
-
   var onClose: () -> Void
 
   @CurrentLayout private var layout: SpreadTheWordLayout

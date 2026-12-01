@@ -3149,6 +3149,83 @@
         }
       }
     },
+    "Every share helps Ghostery reach new people and stay free and independent." : {
+      "comment" : "Below “Help more people browse without ads and trackers”",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Empfehlung hilft Ghostery, neue Menschen zu erreichen und kostenlos und unabhängig zu bleiben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada vez que compartes, ayudas a Ghostery a llegar a nuevas personas y a seguir siendo gratis e independiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque partage aide Ghostery à toucher de nouvelles personnes et à rester gratuit et indépendant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni condivisione aiuta Ghostery a raggiungere nuove persone e a restare gratuito e indipendente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの共有が、Ghosteryを新しい人々に届け、無料で独立した存在であり続ける力になります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유할 때마다 Ghostery가 새로운 사람들에게 다가가고, 무료이자 독립적인 서비스로 남을 수 있습니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Każde udostępnienie pomaga Ghostery docierać do nowych osób i pozostać darmowym i niezależnym."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada compartilhamento ajuda o Ghostery a alcançar novas pessoas e a continuar gratuito e independente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Делясь Ghostery, вы помогаете ему находить новых пользователей и оставаться бесплатным и независимым."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi lượt chia sẻ giúp Ghostery tiếp cận thêm nhiều người mới, đồng thời luôn miễn phí và độc lập."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每一次分享，都能帮助 Ghostery 触达更多新用户，并保持免费和独立。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每一次分享，都能幫助 Ghostery 接觸更多新使用者，並保持免費和獨立。"
+          }
+        }
+      }
+    },
     "Expanded" : {
       "comment" : "State of a list of steps, for assistive technologies",
       "localizations" : {
@@ -4069,6 +4146,83 @@
         }
       }
     },
+    "Help more people browse without ads and trackers" : {
+      "comment" : "Title of the dialog with the ways to share Ghostery",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilf mehr Menschen, ohne Werbung und Tracker zu surfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda a más personas a navegar sin anuncios ni rastreadores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aidez plus de personnes à naviguer sans publicités ni trackers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuta più persone a navigare senza pubblicità né tracker"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告もトラッカーもないブラウジングを、もっと多くの人に"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "더 많은 사람이 광고와 트래커 없이 웹을 탐색하도록 도와주세요"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomóż kolejnym osobom przeglądać internet bez reklam i trackerów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajude mais pessoas a navegar sem anúncios e rastreadores"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пусть больше людей пользуются интернетом без рекламы и трекеров"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giúp nhiều người hơn duyệt web không có quảng cáo và trình theo dõi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让更多人浏览网页时远离广告和跟踪器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓更多人瀏覽網頁時遠離廣告和追蹤器"
+          }
+        }
+      }
+    },
     "Home" : {
       "comment" : "Section of the main window",
       "localizations" : {
@@ -4524,83 +4678,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用起來如何？"
-          }
-        }
-      }
-    },
-    "Hundreds of contributors are building the Ghostery Privacy Suite with us" : {
-      "comment" : "Ghostery Privacy Suite is the name of all Ghostery’s products",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hunderte Unterstützer arbeiten mit uns an der Ghostery Privacy Suite"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cientos de colaboradores están creando la Ghostery Privacy Suite con nosotros"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Des centaines de contributeurs développent la Ghostery Privacy Suite avec nous"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Centinaia di collaboratori stanno costruendo con noi la Ghostery Privacy Suite"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "何百人もの支援者が、私たちと一緒にGhostery Privacy Suiteを作り上げています"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수백 명의 기여자가 저희와 함께 Ghostery Privacy Suite를 만들어 가고 있습니다"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setki kontrybutorów tworzą z nami pakiet Ghostery Privacy Suite"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Centenas de colaboradores estão construindo o Ghostery Privacy Suite com a gente"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сотни участников создают вместе с нами Ghostery Privacy Suite"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hàng trăm người đóng góp đang cùng chúng tôi xây dựng Ghostery Privacy Suite"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "数百位贡献者正在与我们一起打造 Ghostery Privacy Suite"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "數百位貢獻者正與我們一起打造 Ghostery Privacy Suite"
           }
         }
       }
@@ -5447,6 +5524,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "絕無垃圾郵件，可隨時取消訂閱。"
+          }
+        }
+      }
+    },
+    "Not every contribution is financial. Tell your friends about Ghostery and help keep it free for everyone." : {
+      "comment" : "Description of the card about telling others about Ghostery, below “Spread the word”",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jeder Beitrag ist finanziell. Erzähl deinen Freunden von Ghostery und hilf mit, dass es für alle kostenlos bleibt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No todas las contribuciones son económicas. Háblales de Ghostery a tus amigos y ayuda a que siga siendo gratis para todos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les contributions ne sont pas financières. Parlez de Ghostery à vos amis et aidez-nous à le garder gratuit pour tous."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non tutti i contributi sono economici. Parla di Ghostery ai tuoi amici e aiutaci a mantenerlo gratuito per tutti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ご支援は金銭的なものだけではありません。Ghosteryを友だちに紹介して、誰もが無料で使い続けられるよう力を貸してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 기여가 금전적인 것은 아닙니다. 친구들에게 Ghostery를 알려 모두가 계속 무료로 사용할 수 있도록 도와주세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie każdy wkład jest finansowy. Opowiedz znajomym o Ghostery i pomóż, by wszyscy mogli dalej korzystać z niego za darmo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem toda contribuição é financeira. Conte aos seus amigos sobre o Ghostery e ajude a mantê-lo gratuito para todos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не каждый вклад — финансовый. Расскажите друзьям о Ghostery и помогите сохранить его бесплатным для всех."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không phải đóng góp nào cũng là tiền bạc. Hãy giới thiệu Ghostery với bạn bè và giúp Ghostery luôn miễn phí cho mọi người."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "并非所有贡献都与金钱有关。向朋友介绍 Ghostery，帮助它对所有人保持免费。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "並非所有貢獻都與金錢有關。向朋友介紹 Ghostery，幫助它對所有人保持免費。"
           }
         }
       }
@@ -7610,82 +7764,6 @@
         }
       }
     },
-    "Receiving all this help is crucial to Ghostery’s existence. We welcome everyone to our growing community!" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All diese Unterstützung ist für Ghostery überlebenswichtig. Alle sind in unserer wachsenden Community willkommen!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recibir toda esta ayuda es fundamental para la existencia de Ghostery. ¡Todos son bienvenidos en nuestra creciente comunidad!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toute cette aide est essentielle à l’existence de Ghostery. Tout le monde est le bienvenu dans notre communauté grandissante !"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ricevere tutto questo aiuto è fondamentale per l’esistenza di Ghostery. Tutti sono i benvenuti nella nostra community in crescita!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "皆さまからのご支援は、Ghosteryの存続に欠かせません。成長を続けるコミュニティに、どなたでも大歓迎です！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 모든 도움은 Ghostery의 존재에 꼭 필요합니다. 성장하는 저희 커뮤니티는 누구나 환영합니다!"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cała ta pomoc jest kluczowa dla istnienia Ghostery. Każdy jest mile widziany w naszej rosnącej społeczności!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Receber toda essa ajuda é essencial para a existência do Ghostery. Todos são bem-vindos na nossa comunidade, que não para de crescer!"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вся эта помощь крайне важна для существования Ghostery. Мы рады всем в нашем растущем сообществе!"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sự giúp đỡ này rất quan trọng đối với sự tồn tại của Ghostery. Chúng tôi chào đón mọi người tham gia cộng đồng đang lớn mạnh của chúng tôi!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这些帮助对 Ghostery 的存续至关重要。欢迎每一个人加入我们不断壮大的社区！"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這些協助對 Ghostery 的存續至關重要。歡迎每個人加入我們不斷成長的社群！"
-          }
-        }
-      }
-    },
     "Remove from %@" : {
       "comment" : "Option of the card of a browser, opening the page of Ghostery in its extension store, which has the button removing it. The name of the browser is like Chrome or Firefox.",
       "localizations" : {
@@ -8682,6 +8760,83 @@
         }
       }
     },
+    "Share Ghostery" : {
+      "comment" : "Button of the card about telling others about Ghostery, opening the ways to share it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghostery teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir Ghostery"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager Ghostery"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi Ghostery"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghosteryを共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghostery 공유하기"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępnij Ghostery"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar o Ghostery"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться Ghostery"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chia sẻ Ghostery"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享 Ghostery"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享 Ghostery"
+          }
+        }
+      }
+    },
     "Share link" : {
       "comment" : "Button sharing the link installing the app",
       "localizations" : {
@@ -8988,6 +9143,83 @@
         }
       }
     },
+    "Share via" : {
+      "comment" : "Shown above the buttons sharing Ghostery on Facebook, X, LinkedIn and in other ways",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen über"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir vía"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager via"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi tramite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有方法"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 방법"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępnij przez"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar via"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться через"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chia sẻ qua"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享方式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享方式"
+          }
+        }
+      }
+    },
     "Show Ghostery in the menu bar" : {
       "comment" : "Setting showing the icon of the app in the menu bar",
       "localizations" : {
@@ -9219,7 +9451,7 @@
       }
     },
     "Spread the word" : {
-      "comment" : "Title and button of the card about telling others about Ghostery",
+      "comment" : "Title of the card about telling others about Ghostery",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9291,83 +9523,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "推薦給他人"
-          }
-        }
-      }
-    },
-    "Spread the word:" : {
-      "comment" : "Shown above the buttons sharing Ghostery",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ghostery weiterempfehlen:"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Corre la voz:"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Faites passer le mot :"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fai passaparola:"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "みんなに広める："
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "널리 알리기:"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poleć Ghostery:"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Espalhe a notícia:"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Расскажите друзьям:"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lan tỏa Ghostery:"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推荐给他人："
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推薦給他人："
           }
         }
       }
@@ -10910,7 +11065,7 @@
         }
       }
     },
-    "Visit the Ghostery Shop" : {
+    "Visit Ghostery Shop" : {
       "comment" : "Button of the card about the shop, opening it. Ghostery Shop is its name.",
       "localizations" : {
         "de" : {
