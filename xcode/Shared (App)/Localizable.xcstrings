@@ -6304,7 +6304,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ghostery bei der Anmeldung öffnen"
+            "value" : "Ghostery beim Anmelden öffnen"
           }
         },
         "es" : {
@@ -9377,7 +9377,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startet Ghostery, sobald du deinen Mac einschaltest. So ist Ghostery ab der ersten Seite bereit, die du öffnest."
+            "value" : "Ghostery startet automatisch mit deinem Mac und ist sofort einsatzbereit."
           }
         },
         "es" : {

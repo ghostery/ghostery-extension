@@ -1508,6 +1508,9 @@
   "you_zap_ads_away__one_site_at_a_time__one_button__one_page__and_you_build_your_own_ad_free_list_": {
     "message": "Vous éliminez les publicités, site après site. Une page, un bouton, et vous construisez votre propre liste sans publicité."
   },
+  "your_browser_is_ad_free_now": {
+    "message": "Votre navigateur est désormais sans pub"
+  },
   "your_browser_privacy_report": {
     "message": "Rapport de confidentialité du navigateur"
   },

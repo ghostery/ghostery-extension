@@ -1508,6 +1508,9 @@
   "you_zap_ads_away__one_site_at_a_time__one_button__one_page__and_you_build_your_own_ad_free_list_": {
     "message": "Du entfernst Werbung Seite für Seite. Ein Klick pro Seite und du erstellst deine eigene werbefreie Liste."
   },
+  "your_browser_is_ad_free_now": {
+    "message": "Dein Browser ist jetzt werbefrei"
+  },
   "your_browser_privacy_report": {
     "message": "Dein Browser-Datenschutzbericht"
   },

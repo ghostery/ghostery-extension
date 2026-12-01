@@ -1508,6 +1508,9 @@
   "you_zap_ads_away__one_site_at_a_time__one_button__one_page__and_you_build_your_own_ad_free_list_": {
     "message": "광고를 하나씩 제거하세요. 버튼 하나, 페이지 하나로 광고 없는 목록을 직접 만드세요."
   },
+  "your_browser_is_ad_free_now": {
+    "message": "이제 브라우저에서 광고가 사라졌습니다"
+  },
   "your_browser_privacy_report": {
     "message": "개인정보 보호 보고서"
   },

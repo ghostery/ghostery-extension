@@ -1480,6 +1480,9 @@
   "you_zap_ads_away__one_site_at_a_time__one_button__one_page__and_you_build_your_own_ad_free_list_": {
     "message": "You zap ads away, one site at a time. One button, one page, and you build your own ad-free list."
   },
+  "your_browser_is_ad_free_now": {
+    "message": "Your browser is ad-free now"
+  },
   "your_browser_privacy_report": {
     "message": "Your Browser Privacy Report"
   },
