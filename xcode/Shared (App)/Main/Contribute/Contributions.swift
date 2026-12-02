@@ -44,7 +44,7 @@ fileprivate let otherItems = [
     image: .contributionShop,
     title: String(localized: "Privacy you can wear", comment: "Title of the card about the shop with Ghostery’s clothes and accessories"),
     description: String(localized: "Hoodies, tees and mugs that take online privacy into the real world.", comment: "Description of the card about the shop with Ghostery’s clothes and accessories"),
-    actionTitle: String(localized: "Visit Ghostery Shop", comment: "Button of the card about the shop, opening it. Ghostery Shop is its name."),
+    actionTitle: String(localized: "Visit the Ghostery Shop", comment: "Button of the card about the shop, opening it. Ghostery Shop is its name."),
     action: .open(URLs.shop),
     isPrimary: false
   ),

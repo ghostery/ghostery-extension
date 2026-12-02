@@ -3155,7 +3155,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jede Empfehlung hilft Ghostery, neue Menschen zu erreichen und kostenlos und unabhängig zu bleiben."
+            "value" : "Jede Empfehlung hilft Ghostery, neue Menschen zu erreichen – für eine kostenlose und unabhängige Zukunft."
           }
         },
         "es" : {
@@ -4164,7 +4164,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aidez plus de personnes à naviguer sans publicités ni trackers"
+            "value" : "Aidez davantage de personnes à naviguer sans publicités ni trackers"
           }
         },
         "it" : {
@@ -5534,7 +5534,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht jeder Beitrag ist finanziell. Erzähl deinen Freunden von Ghostery und hilf mit, dass es für alle kostenlos bleibt."
+            "value" : "Du kannst Ghostery auch ohne Geld unterstützen. Erzähl deinen Freunden davon und hilf mit, dass Ghostery für alle kostenlos bleibt."
           }
         },
         "es" : {
@@ -11065,7 +11065,7 @@
         }
       }
     },
-    "Visit Ghostery Shop" : {
+    "Visit the Ghostery Shop" : {
       "comment" : "Button of the card about the shop, opening it. Ghostery Shop is its name.",
       "localizations" : {
         "de" : {
