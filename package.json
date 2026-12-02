@@ -40,7 +40,7 @@
     "globals": "^17.14.0",
     "license-report": "^6.8.6",
     "prettier": "^3.10.1",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "web-ext": "^10.8.0"
   },
   "dependencies": {
