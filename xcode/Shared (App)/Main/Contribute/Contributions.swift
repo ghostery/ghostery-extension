@@ -11,16 +11,13 @@ import SwiftUI
 fileprivate enum Constants {
   static let cardsSpacing: CGFloat = 4
   static let cardCornerRadius: CGFloat = 12
+  // Between the title and the description
+  static let textSpacing: CGFloat = 4
 
   #if os(iOS)
   // Of the image without a wider version, which fades into its background
   static let narrowImageFade: CGFloat = 0.15
   #endif
-}
-
-fileprivate enum Strings {
-  // You can translate your strings here
-  static let spreadTheWord = String(localized: "Spread the word", comment: "Title and button of the card about telling others about Ghostery")
 }
 
 fileprivate enum URLs {
@@ -54,9 +51,9 @@ fileprivate let otherItems = [
   Contribution(
     id: "share",
     image: .contributionShare,
-    title: Strings.spreadTheWord,
-    description: SpreadTheWordDialog.description,
-    actionTitle: Strings.spreadTheWord,
+    title: String(localized: "Spread the word", comment: "Title of the card about telling others about Ghostery"),
+    description: String(localized: "Not every contribution is financial. Tell your friends about Ghostery and help keep it free for everyone.", comment: "Description of the card about telling others about Ghostery, below “Spread the word”"),
+    actionTitle: String(localized: "Share Ghostery", comment: "Button of the card about telling others about Ghostery, opening the ways to share it"),
     action: .showDialog(.spreadTheWord),
     isPrimary: false
   ),
@@ -77,8 +74,6 @@ struct ContributionCardLayout: PlatformLayout {
   var imageCornerRadii: RectangleCornerRadii
   /// Of the texts and the button, when the image is before them
   var columnWidth: CGFloat?
-  /// Between the title and the description
-  var textSpacing: CGFloat
   var textPadding: EdgeInsets
   var buttonPadding: EdgeInsets
 
@@ -92,7 +87,6 @@ struct ContributionCardLayout: PlatformLayout {
     imageHeight: 178,
     imageCornerRadii: RectangleCornerRadii(topLeading: 12, bottomLeading: 12, bottomTrailing: 12, topTrailing: 12),
     columnWidth: nil,
-    textSpacing: 4,
     textPadding: EdgeInsets(top: 12, leading: 12, bottom: 20, trailing: 12),
     buttonPadding: EdgeInsets(top: 0, leading: 12, bottom: 12, trailing: 12)
   )
@@ -107,7 +101,6 @@ struct ContributionCardLayout: PlatformLayout {
     imageHeight: 178,
     imageCornerRadii: RectangleCornerRadii(topLeading: 12, topTrailing: 12),
     columnWidth: nil,
-    textSpacing: 12,
     textPadding: EdgeInsets(top: 16, leading: 16, bottom: 12, trailing: 16),
     buttonPadding: EdgeInsets(top: 0, leading: 16, bottom: 16, trailing: 16)
   )
@@ -120,7 +113,6 @@ struct ContributionCardLayout: PlatformLayout {
     imageHeight: 194,
     imageCornerRadii: RectangleCornerRadii(topLeading: 12, bottomLeading: 12, bottomTrailing: 12, topTrailing: 12),
     columnWidth: 335,
-    textSpacing: 12,
     textPadding: EdgeInsets(top: 20, leading: 32, bottom: 12, trailing: 32),
     buttonPadding: EdgeInsets(top: 0, leading: 32, bottom: 20, trailing: 32)
   )
@@ -189,7 +181,7 @@ private struct ContributionCard: View {
       image
 
       VStack(alignment: .leading, spacing: 0) {
-        VStack(alignment: .leading, spacing: layout.textSpacing) {
+        VStack(alignment: .leading, spacing: Constants.textSpacing) {
           Text(contribution.title)
             .textStyle(.labelL)
             .foregroundColor(Colors.foregroundPrimary)
