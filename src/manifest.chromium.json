@@ -100,11 +100,6 @@
       "run_at": "document_start"
     },
     {
-      "js": ["content_scripts/whotracksme.js"],
-      "matches": ["http://*/*", "https://*/*"],
-      "run_at": "document_start"
-    },
-    {
       "js": ["content_scripts/youtube.js"],
       "matches": ["*://www.youtube.com/*"],
       "run_at": "document_start"
@@ -119,6 +114,10 @@
     },
     {
       "js": ["content_scripts/prevent-serp-tracking.js"],
+      "run_at": "background_execute_script"
+    },
+    {
+      "js": ["content_scripts/reporting.js"],
       "run_at": "background_execute_script"
     },
     {
