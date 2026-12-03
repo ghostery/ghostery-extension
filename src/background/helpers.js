@@ -92,90 +92,98 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         token: getBrowserInfo().token,
       });
       break;
-
-    // Messages for e2e tests
-
-    case 'e2e:idle':
-      // Extension pages announce saved options after the storage is updated, so the
-      // message can come after this one - read them again to not miss the change
-      store.clear(Options, false);
-
-      Promise.all([OptionsObserver.waitForIdle(), adblockerSetup.pending]).then(() => {
-        sendResponse('done');
-        console.debug('[helpers] "idleOptionsObservers" finished');
-      }, sendResponse);
-      return true;
-
-    case 'e2e:setConfigDomains':
-      store.resolve(Config).then(async (config) => {
-        const domains = {};
-
-        for (const domain of Object.keys(config.domains)) {
-          domains[domain] = null;
-        }
-
-        Object.assign(domains, msg.domains);
-
-        await store.set(Config, { domains });
-
-        sendResponse('done');
-        console.debug('[helpers] "setConfigDomains" finished');
-      }, sendResponse);
-      return true;
-
-    case 'e2e:clearExceptions':
-      store.resolve(Options).then(async (options) => {
-        const exceptions = {};
-
-        for (const id of Object.keys(options.exceptions)) {
-          exceptions[id] = null;
-        }
-
-        await store.set(Options, { exceptions });
-
-        sendResponse('done');
-        console.debug('[helpers] "clearExceptions" finished');
-      }, sendResponse);
-      return true;
-
-    case 'e2e:clearCustomFilters':
-      updateCustomFilters('')
-        .then(() => store.set(Options, { customFilters: { enabled: false } }))
-        .then(() => {
-          sendResponse('done');
-          console.debug('[helpers] "clearCustomFilters" finished');
-        }, sendResponse);
-      return true;
-
-    case 'e2e:managedConfig':
-      chrome.storage.local.set({ managedConfig: msg.config }).then(() => {
-        sendResponse('done');
-        console.debug('[helpers] "managedConfig" finished');
-      }, sendResponse);
-      return true;
-
-    case 'e2e:userScriptsActive':
-      sendResponse(__CHROMIUM__ && isUserScriptsSupported());
-      break;
-
-    case 'e2e:userScriptsRegistrations':
-      if (__CHROMIUM__ && isUserScriptsSupported()) {
-        chrome.userScripts.getScripts().then((scripts) => {
-          sendResponse(scripts.map((script) => script.id));
-        }, sendResponse);
-        return true;
-      }
-
-      sendResponse([]);
-      break;
-
-    case 'e2e:captureAttribution':
-      captureAttribution().then(() => {
-        sendResponse('done');
-        console.debug('[helpers] "captureAttribution" finished');
-      }, sendResponse);
-      return true;
   }
 
   return false;
 });
+
+// Messages for e2e tests change the state without any checks,
+// so only debug builds (used by the e2e tests) listen to them
+if (__DEBUG__) {
+  chrome.runtime.onMessage.addListener((msg, _, sendResponse) => {
+    switch (msg.action) {
+      case 'e2e:idle':
+        // Extension pages announce saved options after the storage is updated, so the
+        // message can come after this one - read them again to not miss the change
+        store.clear(Options, false);
+
+        Promise.all([OptionsObserver.waitForIdle(), adblockerSetup.pending]).then(() => {
+          sendResponse('done');
+          console.debug('[helpers] "idleOptionsObservers" finished');
+        }, sendResponse);
+        return true;
+
+      case 'e2e:setConfigDomains':
+        store.resolve(Config).then(async (config) => {
+          const domains = {};
+
+          for (const domain of Object.keys(config.domains)) {
+            domains[domain] = null;
+          }
+
+          Object.assign(domains, msg.domains);
+
+          await store.set(Config, { domains });
+
+          sendResponse('done');
+          console.debug('[helpers] "setConfigDomains" finished');
+        }, sendResponse);
+        return true;
+
+      case 'e2e:clearExceptions':
+        store.resolve(Options).then(async (options) => {
+          const exceptions = {};
+
+          for (const id of Object.keys(options.exceptions)) {
+            exceptions[id] = null;
+          }
+
+          await store.set(Options, { exceptions });
+
+          sendResponse('done');
+          console.debug('[helpers] "clearExceptions" finished');
+        }, sendResponse);
+        return true;
+
+      case 'e2e:clearCustomFilters':
+        updateCustomFilters('')
+          .then(() => store.set(Options, { customFilters: { enabled: false } }))
+          .then(() => {
+            sendResponse('done');
+            console.debug('[helpers] "clearCustomFilters" finished');
+          }, sendResponse);
+        return true;
+
+      case 'e2e:managedConfig':
+        chrome.storage.local.set({ managedConfig: msg.config }).then(() => {
+          sendResponse('done');
+          console.debug('[helpers] "managedConfig" finished');
+        }, sendResponse);
+        return true;
+
+      case 'e2e:userScriptsActive':
+        sendResponse(__CHROMIUM__ && isUserScriptsSupported());
+        break;
+
+      case 'e2e:userScriptsRegistrations':
+        if (__CHROMIUM__ && isUserScriptsSupported()) {
+          chrome.userScripts.getScripts().then((scripts) => {
+            sendResponse(scripts.map((script) => script.id));
+          }, sendResponse);
+          return true;
+        }
+
+        sendResponse([]);
+        break;
+
+      case 'e2e:captureAttribution':
+        captureAttribution().then(() => {
+          sendResponse('done');
+          console.debug('[helpers] "captureAttribution" finished');
+        }, sendResponse);
+        return true;
+    }
+
+    return false;
+  });
+}
