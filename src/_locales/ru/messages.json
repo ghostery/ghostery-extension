@@ -17,6 +17,9 @@
   "1_hour": {
     "message": "1 час"
   },
+  "500_youtube_visits__zero_ads": {
+    "message": "500 посещений YouTube без рекламы"
+  },
   "a_calmer_web_isn_t_only_about_privacy__it_s_about_attention_too_": {
     "message": "Спокойный интернет — это не только приватность. Это еще и внимание."
   },
@@ -330,6 +333,9 @@
   "copied_to_clipboard": {
     "message": "Скопировано в буфер обмена"
   },
+  "copy_link": {
+    "message": "Копировать"
+  },
   "cosmetic_filters__@_0_": {
     "message": "Косметические фильтры: $${0}"
   },
@@ -628,6 +634,10 @@
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
     "message": "Если вам нравится Ghostery, можете поддержать нашу работу."
   },
+  "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
+    "message": "Привет!<br><br>Я смотрю YouTube без рекламы благодаря Ghostery. Это бесплатно, а настройка занимает минуту:<br>$${0}",
+    "description": "Email sharing Ghostery with a link, <br> is a line break"
+  },
   "hide": {
     "message": "Скрыть"
   },
@@ -698,6 +708,9 @@
   "keep_disabled": {
     "message": "Оставить отключенным"
   },
+  "know_someone_who_loves_youtube_as_much_as_you_do_": {
+    "message": "Знаете кого-то, кто любит YouTube так же, как вы?"
+  },
   "last_24_hours": {
     "message": "Последние 24 часа"
   },
@@ -745,6 +758,9 @@
   },
   "light": {
     "message": "Светлая"
+  },
+  "link_copied": {
+    "message": "Скопировано"
   },
   "load_more": {
     "message": "Показать еще"
@@ -1091,6 +1107,9 @@
   "send": {
     "message": "Отправить"
   },
+  "send_email": {
+    "message": "Отправить"
+  },
   "sentry_sdk_is_in_use_to_gather_and_send_the_reports__but_sentry_does_only_receive_information_above___no_two_requests_can_be_linked_with_one_another_and_browser_ip_is_never_shared_with_sentry_": {
     "message": "SDK Sentry используется для сбора и отправки отчетов, но Sentry получает только вышеуказанную информацию - никакие два запроса не могут быть связаны друг с другом, и IP-адрес браузера никогда не передается в Sentry."
   },
@@ -1112,8 +1131,14 @@
   "share_a_review": {
     "message": "Поделитесь отзывом"
   },
+  "share_ghostery": {
+    "message": "Поделиться Ghostery"
+  },
   "share_ghostery_zap": {
     "message": "Поделиться Ghostery Zap"
+  },
+  "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
+    "message": "Поделитесь Ghostery: чистый просмотр без рекламы и без прерываний."
   },
   "short_video_feeds": {
     "message": "Короткие видеоленты"
@@ -1534,6 +1559,10 @@
   },
   "youtube_blocking_you_from_watching_ad_free_videos_": {
     "message": "YouTube блокирует тебе просмотр видео без рекламы?"
+  },
+  "youtube_without_ads": {
+    "message": "YouTube без рекламы",
+    "description": "Subject of an email sharing Ghostery"
   },
   "zoom_in": {
     "message": "Увеличить"

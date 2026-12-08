@@ -11,6 +11,9 @@
   "1_hour": {
     "message": "1 giờ"
   },
+  "500_youtube_visits__zero_ads": {
+    "message": "500 lượt truy cập YouTube, 0 quảng cáo"
+  },
   "a_quick_review_goes_a_long_way": {
     "message": "Một Đánh Giá Nhanh Có Thể Tạo Nên Sự Khác Biệt Lớn"
   },
@@ -287,6 +290,9 @@
   },
   "copied_to_clipboard": {
     "message": "Đã sao chép vào bảng nhớ tạm"
+  },
+  "copy_link": {
+    "message": "Sao chép"
   },
   "cosmetic_filters__@_0_": {
     "message": "Cosmetic filters: $${0}"
@@ -577,6 +583,10 @@
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
     "message": "Này, bạn có thích Ghostery và muốn hỗ trợ công việc của chúng tôi không?"
   },
+  "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
+    "message": "Chào bạn,<br><br>Mình xem YouTube không quảng cáo nhờ Ghostery. Nó miễn phí và chỉ mất một phút để cài đặt:<br>$${0}",
+    "description": "Email sharing Ghostery with a link, <br> is a line break"
+  },
   "hide": {
     "message": "Ẩn"
   },
@@ -647,6 +657,9 @@
   "keep_disabled": {
     "message": "Giữ vô hiệu hóa"
   },
+  "know_someone_who_loves_youtube_as_much_as_you_do_": {
+    "message": "Bạn có biết ai cũng yêu thích YouTube như bạn không?"
+  },
   "last_24_hours": {
     "message": "24 giờ qua"
   },
@@ -688,6 +701,9 @@
   },
   "light": {
     "message": "Sáng"
+  },
+  "link_copied": {
+    "message": "Đã sao chép"
   },
   "load_more": {
     "message": "Tải thêm"
@@ -1001,6 +1017,9 @@
   "send": {
     "message": "Gửi"
   },
+  "send_email": {
+    "message": "Gửi email"
+  },
   "sentry_sdk_is_in_use_to_gather_and_send_the_reports__but_sentry_does_only_receive_information_above___no_two_requests_can_be_linked_with_one_another_and_browser_ip_is_never_shared_with_sentry_": {
     "message": "Sentry SDK is in use to gather and send the reports, but Sentry does only receive information above - no two requests can be linked with one another and browser IP is never shared with Sentry."
   },
@@ -1019,8 +1038,14 @@
   "share_a_review": {
     "message": "Chia sẻ Đánh giá"
   },
+  "share_ghostery": {
+    "message": "Chia sẻ Ghostery"
+  },
   "share_ghostery_zap": {
     "message": "Chia sẻ Ghostery Zap"
+  },
+  "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
+    "message": "Chia sẻ trải nghiệm Ghostery: gọn gàng, không quảng cáo, không gián đoạn."
   },
   "short_video_feeds": {
     "message": "Nguồn cấp dữ liệu video ngắn"
@@ -1369,6 +1394,10 @@
   },
   "youtube_blocking_you_from_watching_ad_free_videos_": {
     "message": "YouTube chặn bạn xem video không có quảng cáo?"
+  },
+  "youtube_without_ads": {
+    "message": "YouTube không quảng cáo",
+    "description": "Subject of an email sharing Ghostery"
   },
   "zoom_in": {
     "message": "Phóng to"

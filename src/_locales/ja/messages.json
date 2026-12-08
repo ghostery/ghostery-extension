@@ -17,6 +17,9 @@
   "1_hour": {
     "message": "1時間"
   },
+  "500_youtube_visits__zero_ads": {
+    "message": "YouTube訪問500回、広告ゼロ"
+  },
   "a_calmer_web_isn_t_only_about_privacy__it_s_about_attention_too_": {
     "message": "穏やかなウェブはプライバシーだけではありません。注意も必要です。"
   },
@@ -330,6 +333,9 @@
   "copied_to_clipboard": {
     "message": "クリップボードにコピー済み"
   },
+  "copy_link": {
+    "message": "リンクをコピー"
+  },
   "cosmetic_filters__@_0_": {
     "message": "コスメティックフィルター: $${0}"
   },
@@ -628,6 +634,10 @@
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
     "message": "Ghosteryをお楽しみですか？ぜひ私たちの活動をサポートしてください。"
   },
+  "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
+    "message": "こんにちは。<br><br>GhosteryのおかげでYouTubeを広告なしで見ています。無料で、1分ほどで設定できます：<br>$${0}",
+    "description": "Email sharing Ghostery with a link, <br> is a line break"
+  },
   "hide": {
     "message": "非表示"
   },
@@ -698,6 +708,9 @@
   "keep_disabled": {
     "message": "無効のままにする"
   },
+  "know_someone_who_loves_youtube_as_much_as_you_do_": {
+    "message": "あなたと同じくらいYouTubeが大好きな人はいませんか？"
+  },
   "last_24_hours": {
     "message": "過去24時間"
   },
@@ -745,6 +758,9 @@
   },
   "light": {
     "message": "ライト"
+  },
+  "link_copied": {
+    "message": "コピーしました"
   },
   "load_more": {
     "message": "さらに読み込む"
@@ -1091,6 +1107,9 @@
   "send": {
     "message": "送信"
   },
+  "send_email": {
+    "message": "メールを送信"
+  },
   "sentry_sdk_is_in_use_to_gather_and_send_the_reports__but_sentry_does_only_receive_information_above___no_two_requests_can_be_linked_with_one_another_and_browser_ip_is_never_shared_with_sentry_": {
     "message": "Sentry SDKはレポートを収集して送信するために使用されていますが、Sentryが受け取る情報は上記のもののみであり、2つのリクエストが互いにリンクされることはなく、ブラウザのIPがSentryと共有されることはありません。"
   },
@@ -1112,8 +1131,14 @@
   "share_a_review": {
     "message": "レビューを共有する"
   },
+  "share_ghostery": {
+    "message": "Ghosteryを共有"
+  },
   "share_ghostery_zap": {
     "message": "Ghostery Zapを共有"
+  },
+  "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
+    "message": "すっきり・広告なし・中断なしのGhostery体験を共有しましょう。"
   },
   "short_video_feeds": {
     "message": "短い動画フィード"
@@ -1534,6 +1559,10 @@
   },
   "youtube_blocking_you_from_watching_ad_free_videos_": {
     "message": "YouTubeが広告なし動画の視聴をブロック？"
+  },
+  "youtube_without_ads": {
+    "message": "広告なしのYouTube",
+    "description": "Subject of an email sharing Ghostery"
   },
   "zoom_in": {
     "message": "拡大"

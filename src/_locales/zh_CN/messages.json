@@ -17,6 +17,9 @@
   "1_hour": {
     "message": "1 小时"
   },
+  "500_youtube_visits__zero_ads": {
+    "message": "访问 YouTube 500 次，零广告"
+  },
   "a_calmer_web_isn_t_only_about_privacy__it_s_about_attention_too_": {
     "message": "一个更平静的网络不仅仅关乎隐私，也关乎注意力。"
   },
@@ -330,6 +333,9 @@
   "copied_to_clipboard": {
     "message": "已复制到剪贴板"
   },
+  "copy_link": {
+    "message": "复制链接"
+  },
   "cosmetic_filters__@_0_": {
     "message": "外观过滤器：$${0}"
   },
@@ -628,6 +634,10 @@
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
     "message": "嗨，您喜欢 Ghostery 并愿意支持我们的工作吗？"
   },
+  "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
+    "message": "你好！<br><br>我用 Ghostery 看 YouTube，完全没有广告。它是免费的，一分钟就能设置好：<br>$${0}",
+    "description": "Email sharing Ghostery with a link, <br> is a line break"
+  },
   "hide": {
     "message": "隐藏"
   },
@@ -698,6 +708,9 @@
   "keep_disabled": {
     "message": "保持禁用"
   },
+  "know_someone_who_loves_youtube_as_much_as_you_do_": {
+    "message": "身边有人和您一样爱 YouTube 吗？"
+  },
   "last_24_hours": {
     "message": "过去24小时"
   },
@@ -745,6 +758,9 @@
   },
   "light": {
     "message": "浅色模式"
+  },
+  "link_copied": {
+    "message": "已复制链接"
   },
   "load_more": {
     "message": "加载更多"
@@ -1091,6 +1107,9 @@
   "send": {
     "message": "发送"
   },
+  "send_email": {
+    "message": "发送邮件"
+  },
   "sentry_sdk_is_in_use_to_gather_and_send_the_reports__but_sentry_does_only_receive_information_above___no_two_requests_can_be_linked_with_one_another_and_browser_ip_is_never_shared_with_sentry_": {
     "message": "Sentry SDK 用于收集和发送报告，但 Sentry 只接收上述信息——没有两个请求可以相互关联，浏览器 IP 也不会与 Sentry 共享。"
   },
@@ -1112,8 +1131,14 @@
   "share_a_review": {
     "message": "分享评价"
   },
+  "share_ghostery": {
+    "message": "分享 Ghostery"
+  },
   "share_ghostery_zap": {
     "message": "分享 Ghostery Zap"
+  },
+  "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
+    "message": "分享 Ghostery：清爽、无广告、不中断。"
   },
   "short_video_feeds": {
     "message": "短视频信息流"
@@ -1534,6 +1559,10 @@
   },
   "youtube_blocking_you_from_watching_ad_free_videos_": {
     "message": "YouTube 禁止您观看无广告视频？"
+  },
+  "youtube_without_ads": {
+    "message": "无广告的 YouTube",
+    "description": "Subject of an email sharing Ghostery"
   },
   "zoom_in": {
     "message": "放大"

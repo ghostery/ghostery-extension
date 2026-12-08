@@ -17,6 +17,9 @@
   "1_hour": {
     "message": "1 godzina"
   },
+  "500_youtube_visits__zero_ads": {
+    "message": "500 wizyt na YouTube, zero reklam"
+  },
   "a_calmer_web_isn_t_only_about_privacy__it_s_about_attention_too_": {
     "message": "Spokojniejsza sieć to nie tylko prywatność. To także uwaga."
   },
@@ -330,6 +333,9 @@
   "copied_to_clipboard": {
     "message": "Skopiowano do schowka"
   },
+  "copy_link": {
+    "message": "Kopiuj link"
+  },
   "cosmetic_filters__@_0_": {
     "message": "Filtry kosmetyczne: $${0}"
   },
@@ -628,6 +634,10 @@
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
     "message": "Hej, lubisz Ghostery i chcesz wesprzeć naszą pracę?"
   },
+  "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
+    "message": "Cześć,<br><br>oglądam YouTube bez reklam dzięki Ghostery. Jest darmowe, a konfiguracja zajmuje minutę:<br>$${0}",
+    "description": "Email sharing Ghostery with a link, <br> is a line break"
+  },
   "hide": {
     "message": "Ukryj"
   },
@@ -698,6 +708,9 @@
   "keep_disabled": {
     "message": "Pozostaw wyłączone"
   },
+  "know_someone_who_loves_youtube_as_much_as_you_do_": {
+    "message": "Znasz kogoś, kto kocha YouTube tak samo jak Ty?"
+  },
   "last_24_hours": {
     "message": "Ostatnie 24 godziny"
   },
@@ -745,6 +758,9 @@
   },
   "light": {
     "message": "Jasny"
+  },
+  "link_copied": {
+    "message": "Skopiowano"
   },
   "load_more": {
     "message": "Załaduj więcej"
@@ -1091,6 +1107,9 @@
   "send": {
     "message": "Wyślij"
   },
+  "send_email": {
+    "message": "Wyślij e-mail"
+  },
   "sentry_sdk_is_in_use_to_gather_and_send_the_reports__but_sentry_does_only_receive_information_above___no_two_requests_can_be_linked_with_one_another_and_browser_ip_is_never_shared_with_sentry_": {
     "message": "Sentry SDK jest używany do zbierania i wysyłania raportów, ale Sentry otrzymuje tylko powyższe informacje - żadne dwa żądania nie mogą być ze sobą powiązane, a adres IP przeglądarki nigdy nie jest udostępniany Sentry."
   },
@@ -1112,8 +1131,14 @@
   "share_a_review": {
     "message": "Napisz recenzję"
   },
+  "share_ghostery": {
+    "message": "Udostępnij Ghostery"
+  },
   "share_ghostery_zap": {
     "message": "Udostępnij Ghostery Zap"
+  },
+  "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
+    "message": "Podziel się doświadczeniem Ghostery: czysto, bez reklam i bez przerw."
   },
   "short_video_feeds": {
     "message": "Krótkie relacje wideo"
@@ -1534,6 +1559,10 @@
   },
   "youtube_blocking_you_from_watching_ad_free_videos_": {
     "message": "YouTube blokuje Ci możliwość oglądania filmów bez reklam?"
+  },
+  "youtube_without_ads": {
+    "message": "YouTube bez reklam",
+    "description": "Subject of an email sharing Ghostery"
   },
   "zoom_in": {
     "message": "Przybliż"
