@@ -4,7 +4,8 @@
 //
 //  Dialog with the steps to let the app read the data of a browser, so it
 //  can check if Ghostery is enabled in it, opened from the card of the
-//  browser.
+//  browser. Its button opens the panel in which the user gives the app
+//  access to the folder of the browser, as the sandbox of the app requires.
 //
 
 import SwiftUI
@@ -13,8 +14,6 @@ fileprivate enum Constants {
   static let width: CGFloat = 560
   static let topPadding: CGFloat = 64
   static let bottomPadding: CGFloat = 40
-  // Between the image and the title
-  static let imageSpacing: CGFloat = 40
   static let textSpacing: CGFloat = 8
   // Of the texts, so they wrap as in the design
   static let textWidth: CGFloat = 427
@@ -22,41 +21,26 @@ fileprivate enum Constants {
   static let buttonsSpacing: CGFloat = 32
   static let buttonSpacing: CGFloat = 8
   static let buttonLabelPadding: CGFloat = 8
-
-  // The names in the image, which leaves them out. Their positions are of
-  // the leading edges of their lines, and they're as wide as the line of
-  // the app, and as the space before the highlight of the switch.
-  static let imageNameStyle = AppTextStyle(size: 14, weight: .semibold, lineHeight: 16, relativeTo: .subheadline)
-  static let imageAppNamePosition = CGPoint(x: 63, y: 22)
-  static let imageAppNameMaxWidth: CGFloat = 227
-  static let imageBrowserNamePosition = CGPoint(x: 89, y: 73)
-  static let imageBrowserNameMaxWidth: CGFloat = 177
 }
 
 fileprivate enum Strings {
   // You can translate your strings here
   static let cancel = String(localized: "Cancel", comment: "Button closing the dialog")
-  static let openSystemSettings = String(localized: "Open System Settings", comment: "System Settings is the name of the macOS app")
+  static let `continue` = String(localized: "Continue", comment: "Button of the dialog, which opens the window in which the user gives the app access to the folder of the browser")
+  static let allowAccess = String(localized: "Allow access", comment: "Button of the window in which the user gives the app access to the folder of a browser")
 
-  /// Where to turn the access on, with the names in bold
-  static func steps(for browser: ExternalBrowser, names: SettingsNames) -> Text {
-    let bold = AppTextStyle.labelM.font
-    return Text(
-      "To check if Ghostery is enabled in \(browser.name), open System Settings, select \(Text(names.app).font(bold)), and make sure \(Text(names.browser).font(bold)) is toggled on.",
-      comment: "Shown when the app can't read the data of a browser. The first placeholder is the name of the browser, the second one the name of the app, and the last one the name of the browser as System Settings shows it. System Settings is the name of the macOS app."
+  static func steps(for browser: ExternalBrowser) -> LocalizedStringResource {
+    LocalizedStringResource(
+      "To check if Ghostery is enabled in \(browser.name), allow access to the browser’s folder. Click **Continue**, and then **Allow access** in the window that opens.",
+      comment: "Shown when the app can't read the data of a browser. The placeholder is the name of the browser. The parts between ** are the names of the buttons, in bold."
     )
   }
-}
 
-/// Names of the app and of the browser, as System Settings shows them, like
-/// "Google Chrome", for the steps and the image
-fileprivate struct SettingsNames {
-  let app: String
-  let browser: String
-
-  init(browser: ExternalBrowser) {
-    app = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Ghostery"
-    self.browser = browser.appName ?? browser.name
+  static func panelMessage(for browser: ExternalBrowser) -> String {
+    String(
+      localized: "To check if Ghostery is enabled in \(browser.name), allow access to this folder. Ghostery only checks its own extension, and nothing leaves your Mac.",
+      comment: "Shown above the folder of a browser, in the window in which the user gives the app access to it. The placeholder is the name of the browser."
+    )
   }
 }
 
@@ -68,18 +52,13 @@ struct BrowserAccessDialog: View {
   var onClose: () -> Void
 
   var body: some View {
-    let names = SettingsNames(browser: browser)
-
     AppDialog(width: Constants.width, onClose: onClose) {
       VStack(spacing: 0) {
-        BrowserAccessImage(browser: browser, names: names)
-          .padding(.bottom, Constants.imageSpacing)
-
         VStack(spacing: Constants.textSpacing) {
           Text(Self.title)
             .textStyle(.headlineS)
             .accessibilityAddTraits(.isHeader)
-          Strings.steps(for: browser, names: names)
+          Text(Strings.steps(for: browser), boldFont: AppTextStyle.labelM.font)
             .textStyle(.bodyM)
         }
         .foregroundColor(Colors.foregroundPrimary)
@@ -96,10 +75,12 @@ struct BrowserAccessDialog: View {
           .buttonStyle(AppButtonStyle(kind: .secondaryGray, size: .large))
 
           Button {
-            ExternalBrowser.showAccessSettings()
+            // The panel shows over the card, which changes once the user
+            // gives the access
             onClose()
+            Task { await BrowserAccessPanel.show(for: browser) }
           } label: {
-            Text(Strings.openSystemSettings)
+            Text(Strings.continue)
               .padding(.horizontal, Constants.buttonLabelPadding)
           }
           .buttonStyle(AppButtonStyle(kind: .primary, size: .large))
@@ -114,45 +95,48 @@ struct BrowserAccessDialog: View {
   }
 }
 
-/// The settings of the app in System Settings, with the switch of the
-/// browser turned on, and their names as the settings show them
-private struct BrowserAccessImage: View {
-  let browser: ExternalBrowser
-  let names: SettingsNames
+/// Open panel in the folder of the profiles of the browser, which gives the
+/// app access to it when the user allows it
+private enum BrowserAccessPanel {
+  /// Shows the panel over the window, and keeps the access the user gives
+  @MainActor
+  static func show(for browser: ExternalBrowser) async {
+    let panel = NSOpenPanel()
+    let delegate = BrowserAccessPanelDelegate(browser: browser)
+    panel.delegate = delegate
+    panel.directoryURL = browser.profilesURL
+    panel.canChooseFiles = false
+    panel.canChooseDirectories = true
+    panel.allowsMultipleSelection = false
+    panel.canCreateDirectories = false
+    panel.message = Strings.panelMessage(for: browser)
+    panel.prompt = Strings.allowAccess
 
-  var body: some View {
-    Image(browser.accessImage)
-      .overlay(alignment: .topLeading) {
-        // Otherwise the overlay centers them on each other
-        ZStack(alignment: .topLeading) {
-          name(names.app, at: Constants.imageAppNamePosition, maxWidth: Constants.imageAppNameMaxWidth)
-          name(names.browser, at: Constants.imageBrowserNamePosition, maxWidth: Constants.imageBrowserNameMaxWidth)
-        }
-      }
-      .accessibilityHidden(true)
-  }
+    let response: NSApplication.ModalResponse
+    if let window = NSApp.keyWindow {
+      response = await panel.beginSheetModal(for: window)
+    } else {
+      response = await panel.begin()
+    }
+    // The panel keeps only a weak reference to its delegate
+    withExtendedLifetime(delegate) {}
 
-  private func name(_ name: String, at position: CGPoint, maxWidth: CGFloat) -> some View {
-    Text(verbatim: name)
-      .textStyle(Constants.imageNameStyle)
-      .foregroundColor(Colors.foregroundPrimary)
-      .lineLimit(1)
-      .frame(maxWidth: maxWidth, alignment: .leading)
-      .padding(.leading, position.x)
-      .padding(.top, position.y)
+    guard response == .OK, let url = panel.url else { return }
+    await ExternalBrowserStates.shared.keepAccess(to: url)
   }
 }
 
-fileprivate extension ExternalBrowser {
-  /// The image of the settings, without the names
-  var accessImage: ImageResource {
-    switch self {
-    case .chrome: return .browserAccessChrome
-    case .edge: return .browserAccessEdge
-    case .firefox: return .browserAccessFirefox
-    case .opera: return .browserAccessOpera
-    case .brave: return .browserAccessBrave
-    }
+/// Lets the user select only the folder of the profiles, in which the panel
+/// opens, or a folder containing it, and not the folders in it
+private final class BrowserAccessPanelDelegate: NSObject, NSOpenSavePanelDelegate {
+  let browser: ExternalBrowser
+
+  init(browser: ExternalBrowser) {
+    self.browser = browser
+  }
+
+  func panel(_ sender: Any, shouldEnable url: URL) -> Bool {
+    browser.hasProfiles(in: url)
   }
 }
 

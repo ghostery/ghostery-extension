@@ -17,13 +17,17 @@ fileprivate enum Constants {
   // The longest wait for the browser to come to the front, as it can take
   // a few seconds to launch
   static let launchTimeout: Duration = .seconds(10)
-
-  // Privacy & Security, Files and Folders, where the user allows the app
-  // to access the data of the browsers
-  static let filesAndFoldersSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders")!
 }
 
 fileprivate let logger = Logger(category: "ExternalBrowsers")
+
+// Of the user, as the one of the app is in its container
+fileprivate let homeURL: URL = {
+  guard let directory = getpwuid(getuid())?.pointee.pw_dir else {
+    return FileManager.default.homeDirectoryForCurrentUser
+  }
+  return URL(fileURLWithPath: String(cString: directory), isDirectory: true)
+}()
 
 /// The extension stores from which the browsers install Ghostery, which has
 /// a different ID in each
@@ -96,8 +100,7 @@ enum ExternalBrowser: String, CaseIterable, Codable, Identifiable {
     }
   }
 
-  /// The folder of the profiles, relative to the home folder. The app can
-  /// only read the ones listed in its entitlements, so update both together.
+  /// The folder of the profiles, relative to the home folder
   fileprivate var profilesPath: String {
     switch self {
     case .chrome: return "Library/Application Support/Google/Chrome"
@@ -106,6 +109,20 @@ enum ExternalBrowser: String, CaseIterable, Codable, Identifiable {
     case .opera: return "Library/Application Support/com.operasoftware.Opera"
     case .brave: return "Library/Application Support/BraveSoftware/Brave-Browser"
     }
+  }
+
+  /// The folder of the profiles, which the sandbox of the app lets it read
+  /// once the user gives it access
+  var profilesURL: URL {
+    homeURL.appending(path: profilesPath, directoryHint: .isDirectory)
+  }
+
+  /// Whether the folder is the one of the profiles, or contains it, so the
+  /// access to it covers them
+  func hasProfiles(in folderURL: URL) -> Bool {
+    let folder = folderURL.standardizedFileURL.path
+    let profiles = profilesURL.standardizedFileURL.path
+    return profiles == folder || profiles.hasPrefix(folder.hasSuffix("/") ? folder : folder + "/")
   }
 
   fileprivate var appURL: URL? {
@@ -169,11 +186,6 @@ enum ExternalBrowser: String, CaseIterable, Codable, Identifiable {
       logger.error("Opening the removal page in \(self.rawValue, privacy: .public) failed: \(String(describing: error), privacy: .public)")
     }
   }
-
-  /// Opens the settings where the user allows the app to read the profiles
-  static func showAccessSettings() {
-    NSWorkspace.shared.open(Constants.filesAndFoldersSettingsURL)
-  }
 }
 
 /// State of Ghostery in a browser
@@ -181,7 +193,8 @@ fileprivate enum GhosteryState: String, Codable {
   /// Enabled in any of the profiles
   case enabled
   case notEnabled
-  /// The system doesn't let the app read the profiles
+  /// The app can't read the profiles until the user gives it access to
+  /// their folder
   case noAccess
 }
 
@@ -215,8 +228,8 @@ final class ExternalBrowserStates {
     states[browser] == .enabled
   }
 
-  /// Whether the system doesn't let the app read the profiles of the
-  /// browser, so it can't tell if Ghostery is enabled in it
+  /// Whether the app can't read the profiles of the browser, so it can't
+  /// tell if Ghostery is enabled in it until the user gives it access
   func needsAccess(to browser: ExternalBrowser) -> Bool {
     states[browser] == .noAccess
   }
@@ -225,6 +238,13 @@ final class ExternalBrowserStates {
   /// the task of a view, as the user can change them at any time
   func monitor() async {
     await periodicRefresh.run()
+  }
+
+  /// Keeps the access the user gave to the folder, and shows the states of
+  /// the browsers whose profiles are in it right away
+  func keepAccess(to folderURL: URL) async {
+    await ExternalBrowserDetector.shared.keepAccess(to: folderURL)
+    await refresh()
   }
 
   private func refresh() async {
@@ -241,6 +261,11 @@ final class ExternalBrowserStates {
 actor ExternalBrowserDetector {
   static let shared = ExternalBrowserDetector()
 
+  // Security-scoped bookmarks of the folders of the profiles the user gave
+  // the app access to, by the raw values of the browsers, which keep the
+  // access between launches
+  private static let bookmarksKey = "ExternalBrowserDetector.bookmarks"
+
   // A file has the settings of all extensions, so the value parsed for
   // the ID of one is cached apart from the ones of the others
   private struct CacheKey: Hashable {
@@ -255,21 +280,18 @@ actor ExternalBrowserDetector {
 
   private var cachedFiles: [CacheKey: CachedFile] = [:]
 
-  // The home folder of the app is in its container
-  private let homeURL: URL = {
-    guard let directory = getpwuid(getuid())?.pointee.pw_dir else {
-      return FileManager.default.homeDirectoryForCurrentUser
-    }
-    return URL(fileURLWithPath: String(cString: directory), isDirectory: true)
-  }()
+  // The access to the folders lasts until the app quits
+  private var isAccessingProfiles = false
 
   /// States of Ghostery in the browsers found in the system
   fileprivate func states() -> [ExternalBrowser: GhosteryState] {
+    startAccessingProfiles()
+
     var states: [ExternalBrowser: GhosteryState] = [:]
     for browser in ExternalBrowser.allCases {
       guard let appURL = browser.appURL else { continue }
 
-      let profilesURL = profilesURL(of: browser)
+      let profilesURL = browser.profilesURL
       if !canReadProfiles(of: browser, in: profilesURL) {
         states[browser] = .noAccess
       } else if enabledExtensionStore(in: browser, profilesURL: profilesURL, appURL: appURL) != nil {
@@ -285,15 +307,58 @@ actor ExternalBrowserDetector {
   /// installed, or nil when it isn't enabled
   fileprivate func enabledExtensionStore(in browser: ExternalBrowser) -> ExtensionStore? {
     guard let appURL = browser.appURL else { return nil }
-    return enabledExtensionStore(in: browser, profilesURL: profilesURL(of: browser), appURL: appURL)
+    startAccessingProfiles()
+    return enabledExtensionStore(in: browser, profilesURL: browser.profilesURL, appURL: appURL)
   }
 
-  private func profilesURL(of browser: ExternalBrowser) -> URL {
-    homeURL.appending(path: browser.profilesPath, directoryHint: .isDirectory)
+  /// Keeps the access the user gave to the folder, for the profiles of the
+  /// browsers in it, as the user can also select a folder containing them
+  fileprivate func keepAccess(to folderURL: URL) {
+    var bookmarks = storedBookmarks()
+    for browser in ExternalBrowser.allCases where browser.hasProfiles(in: folderURL) {
+      do {
+        bookmarks[browser.rawValue] = try browser.profilesURL.bookmarkData(options: [.withSecurityScope, .securityScopeAllowOnlyReadAccess])
+      } catch {
+        // Like when the browser wasn't opened yet, so it has no profiles
+        logger.error("Keeping the access to the profiles of \(browser.rawValue, privacy: .public) failed: \(error, privacy: .public)")
+      }
+    }
+    UserDefaults.standard.set(bookmarks, forKey: Self.bookmarksKey)
   }
 
-  // Since macOS 27, the system protects the profiles of the browsers, and
-  // doesn't ask the user, who has to allow the access in the settings
+  // Of the folders the user gave access to before the app launched, as the
+  // access to a folder selected in the panel lasts until it quits
+  private func startAccessingProfiles() {
+    guard !isAccessingProfiles else { return }
+    isAccessingProfiles = true
+
+    var bookmarks = storedBookmarks()
+    for (key, bookmark) in bookmarks {
+      do {
+        var isStale = false
+        let url = try URL(resolvingBookmarkData: bookmark, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
+        guard url.startAccessingSecurityScopedResource() else {
+          throw CocoaError(.fileReadNoPermission)
+        }
+        if isStale, let bookmark = try? url.bookmarkData(options: [.withSecurityScope, .securityScopeAllowOnlyReadAccess]) {
+          bookmarks[key] = bookmark
+        }
+      } catch {
+        // Like when the browser was removed with its profiles, so the user
+        // gives the access again when they're back
+        logger.error("Resolving the bookmark of \(key, privacy: .public) failed: \(error, privacy: .public)")
+        bookmarks[key] = nil
+      }
+    }
+    UserDefaults.standard.set(bookmarks, forKey: Self.bookmarksKey)
+  }
+
+  private func storedBookmarks() -> [String: Data] {
+    UserDefaults.standard.dictionary(forKey: Self.bookmarksKey) as? [String: Data] ?? [:]
+  }
+
+  // The sandbox of the app denies the access until the user gives it, in
+  // the panel opened from the card of the browser
   private func canReadProfiles(of browser: ExternalBrowser, in profilesURL: URL) -> Bool {
     let file = profilesURL.appending(path: browser == .firefox ? "profiles.ini" : "Local State")
     do {
