@@ -1309,6 +1309,83 @@
         }
       }
     },
+    "Block ads, trackers & cookie pop-ups in your browser.\nGet Ghostery for free." : {
+      "comment" : "Message sharing Ghostery by email, by copying it and, on iPhones and iPads, with other apps. In two lines, followed by the link.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockiere Werbung, Tracker und Cookie-Banner in deinem Browser.\nHol dir Ghostery kostenlos."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquea anuncios, rastreadores y avisos de cookies en tu navegador.\nConsigue Ghostery gratis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquez les publicités, les trackers et les bannières de cookies dans votre navigateur.\nInstallez Ghostery gratuitement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocca pubblicità, tracker e popup dei cookie nel tuo browser.\nScarica Ghostery gratis."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザで広告、トラッカー、Cookieポップアップをブロック。\nGhosteryを無料で入手しましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "브라우저에서 광고, 트래커, 쿠키 팝업을 차단하세요.\nGhostery를 무료로 받으세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokuj reklamy, trackery i komunikaty o cookies w swojej przeglądarce.\nPobierz Ghostery za darmo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueie anúncios, rastreadores e pop-ups de cookies no seu navegador.\nBaixe o Ghostery grátis."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокируйте рекламу, трекеры и уведомления о файлах cookie в своём браузере.\nУстановите Ghostery бесплатно."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chặn quảng cáo, trình theo dõi và cửa sổ bật lên cookie trên trình duyệt của bạn.\nCài Ghostery miễn phí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在浏览器中拦截广告、跟踪器和 Cookie 弹窗。\n免费获取 Ghostery。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在瀏覽器中阻擋廣告、追蹤器和 Cookie 彈跳視窗。\n免費取得 Ghostery。"
+          }
+        }
+      }
+    },
     "Blocking ads, trackers and cookie pop-ups." : {
       "comment" : "Description of a browser in which Ghostery is enabled",
       "localizations" : {
@@ -11367,6 +11444,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每年捐款"
+          }
+        }
+      }
+    },
+    "You should try Ghostery" : {
+      "comment" : "Subject of the email sharing Ghostery",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du solltest Ghostery ausprobieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deberías probar Ghostery"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous devriez essayer Ghostery"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dovresti provare Ghostery"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghosteryを試してみませんか"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghostery를 사용해 보세요"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wypróbuj Ghostery"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você deveria experimentar o Ghostery"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вам стоит попробовать Ghostery"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn nên thử Ghostery"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐您试试 Ghostery"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推薦您試試 Ghostery"
           }
         }
       }
