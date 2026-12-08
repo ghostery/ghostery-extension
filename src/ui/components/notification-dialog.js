@@ -16,23 +16,33 @@ function close(host) {
 }
 
 export default {
-  render: () => html`
+  img: '',
+  render: ({ img }) => html`
     <template layout="block">
       <ui-card narrow layout="relative padding:0">
-        <header layout="grid:32px|1|32px gap padding:0.5:1 items:center">
+        <header
+          class="${{ img }}"
+          layout="grid:32px|1|32px gap padding:0.5:1 items:center"
+          layout.img="padding:1.5:1"
+        >
           <ui-icon name="logo" layout="size:2.5"></ui-icon>
-          <ui-text type="label-m"><slot name="title"></slot></ui-text>
+          <ui-text type="label-m" layout="block:center"><slot name="title"></slot></ui-text>
           <ui-button onclick="${close}" type="transparent" size="s">
             <button>
               <ui-icon name="close" color="quaternary" layout="size:2.5"></ui-icon>
             </button>
           </ui-button>
         </header>
-        <ui-line></ui-line>
-        <div layout="column gap:1.5 padding:2:1.5">
+        ${!img && html`<ui-line></ui-line>`}
+        <div class="${{ img }}" layout="column gap:1.5 padding:1.5" layout.img="gap:2">
+          ${img && html`<img id="image" src="${img}" alt="" layout="self:center width:::full margin:top:-0.5" />`}
           <slot></slot>
         </div>
       </ui-card>
     </template>
+  `.css`
+    #image {
+      border-radius: 16px;
+    }
   `,
 };

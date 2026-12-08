@@ -12,11 +12,22 @@
 import { store } from 'hybrids';
 
 import Options, { getPausedDetails } from '/store/options.js';
+import Youtube from '/store/youtube.js';
 
 import { isUserScriptsSupported } from '/utils/user-scripts.js';
 import { isWebkit } from '/utils/browser-info.js';
+import sequence from '/utils/sequence.js';
 
 import { openNotification, closeNotification } from './notifications.js';
+
+// Number of visits on YouTube, after which the share notification shows up
+const SHARE_VISITS_THRESHOLD = __DEBUG__ ? 1 : 500;
+
+// Visits can come from many tabs at once, so the counter updates one by one
+const countVisit = sequence(async () => {
+  const { visits } = await store.resolve(Youtube);
+  await store.set(Youtube, { visits: visits + 1 });
+});
 
 chrome.runtime.onMessage.addListener((msg, sender) => {
   const tabId = sender.tab?.id;
@@ -48,8 +59,8 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
     case 'youtube:wall': {
       (async () => {
         // User's choice to not show the notification again
-        const { youtubeDontAsk } = await chrome.storage.local.get(['youtubeDontAsk']);
-        if (youtubeDontAsk) return;
+        const { wall } = await store.resolve(Youtube);
+        if (!wall) return;
 
         const options = await store.resolve(Options);
         if (getPausedDetails(options, hostname)) return;
@@ -62,6 +73,34 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
 
     case 'youtube:navigate': {
       closeNotification(tabId);
+      break;
+    }
+
+    case 'youtube:visit': {
+      (async () => {
+        // Visits with Ghostery paused show ads, so they don't count
+        const options = await store.resolve(Options);
+        if (getPausedDetails(options, hostname)) return;
+
+        countVisit();
+      })();
+
+      break;
+    }
+
+    case 'youtube:video-end': {
+      (async () => {
+        // The notification claims zero ads, which isn't true with Ghostery paused
+        const options = await store.resolve(Options);
+        if (getPausedDetails(options, hostname)) return;
+
+        const { visits } = await store.resolve(Youtube);
+
+        if (visits >= SHARE_VISITS_THRESHOLD) {
+          openNotification({ id: 'youtube-share', tabId, shownLimit: 1 });
+        }
+      })();
+
       break;
     }
   }

@@ -26,9 +26,12 @@ function mount(url, position = 'right', debug = false) {
   const shadowRoot = wrapper.attachShadow({ mode: debug ? 'open' : 'closed' });
   const template = document.createElement('template');
 
+  // Allow the notification pages to use the Web Share and Clipboard APIs. The wildcards are required,
+  // as the default allowlist is the src origin, which differs from the frame origin
+  // when the page loads from a dynamic URL (use_dynamic_url in Chromium)
   template.innerHTML = /*html*/ `
     <div id="background"></div>
-    <iframe src="${url}" frameborder="0" id="ghostery-notification-iframe"></iframe>
+    <iframe src="${url}" frameborder="0" id="ghostery-notification-iframe" allow="web-share *; clipboard-write *"></iframe>
     <style>
       :host {
         all: initial;

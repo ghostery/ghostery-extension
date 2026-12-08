@@ -101,7 +101,7 @@
     },
     {
       "js": ["content_scripts/youtube.js"],
-      "matches": ["*://www.youtube.com/*"],
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
       "run_at": "document_start"
     },
     {
@@ -143,9 +143,10 @@
     {
       "resources": [
         "pages/notifications/youtube-wall.html",
-        "pages/notifications/youtube-ads.html"
+        "pages/notifications/youtube-ads.html",
+        "pages/notifications/youtube-share.html"
       ],
-      "matches": ["*://www.youtube.com/*"],
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
       "use_dynamic_url": true
     }
   ],
