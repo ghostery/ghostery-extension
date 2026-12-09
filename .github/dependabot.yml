@@ -8,18 +8,18 @@ updates:
       time: '09:00'
       timezone: 'Europe/Warsaw'
     open-pull-requests-limit: 99
+    cooldown:
+      default-days: 1
+      exclude:
+        - '@ghostery/*'
+        - '@whotracksme/*'
     groups:
-      adblocker:
-        patterns:
-          - '@ghostery/adblocker*'
-      eslint:
-        patterns:
-          - 'eslint*'
-          - '@eslint/*'
+      dependencies:
+        dependency-type: 'production'
+      dev-dependencies:
+        dependency-type: 'development'
+        exclude-patterns:
+          - '@wdio/*'
       wdio:
         patterns:
           - '@wdio/*'
-      web-ext:
-        patterns:
-          - 'web-ext'
-          - 'addon-linter'
