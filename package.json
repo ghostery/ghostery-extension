@@ -39,7 +39,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.15.0",
     "license-report": "^6.8.6",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "vite": "^8.4.1",
     "web-ext": "^10.9.0"
   },
