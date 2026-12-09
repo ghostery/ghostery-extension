@@ -35,12 +35,12 @@
     "@wdio/mocha-framework": "^10.2.0",
     "@wdio/spec-reporter": "^10.2.0",
     "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.15.0",
     "license-report": "^6.8.6",
     "prettier": "^3.10.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "web-ext": "^10.9.0"
   },
   "dependencies": {
