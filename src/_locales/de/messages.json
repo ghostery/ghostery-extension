@@ -632,10 +632,10 @@
     "message": "Hilf ihnen, Ghostery zu installieren"
   },
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
-    "message": "Gefällt Ihnen Ghostery? Möchten Sie unsere Arbeit unterstützen?"
+    "message": "Gefällt dir Ghostery? Möchtest du unsere Arbeit unterstützen?"
   },
   "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
-    "message": "Hi,<br><br>ich schaue YouTube ohne Werbung – dank Ghostery. Es ist kostenlos und in einer Minute eingerichtet:<br>$${0}",
+    "message": "Hallo,<br><br>ich schaue YouTube jetzt mit Ghostery, ganz ohne Werbung und Unterbrechungen. Kostenlos und in einer Minute eingerichtet. Probier's mal aus:<br>$${0}",
     "description": "Email sharing Ghostery with a link, <br> is a line break"
   },
   "hide": {
@@ -709,7 +709,7 @@
     "message": "Deaktiviert lassen"
   },
   "know_someone_who_loves_youtube_as_much_as_you_do_": {
-    "message": "Kennst du jemanden, der YouTube genauso liebt wie du?"
+    "message": "Werbefreies YouTube? Gönn das auch deinen Freunden."
   },
   "last_24_hours": {
     "message": "Letzte 24 Stunden"
@@ -1138,7 +1138,7 @@
     "message": "Ghostery Zap installieren"
   },
   "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
-    "message": "Teile das Ghostery-Erlebnis: aufgeräumt, werbefrei, ohne Unterbrechungen."
+    "message": "Empfiehl Ghostery weiter – kostenlos und schnell installiert."
   },
   "short_video_feeds": {
     "message": "Kurze Video-Feeds"
