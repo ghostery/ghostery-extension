@@ -310,7 +310,20 @@ export async function getFrame(target) {
   const handle = await browser.getWindowHandle();
   const page = (await browser.browsingContexts()).find((context) => context.contextId === handle);
 
-  return page.frame(target);
+  const iframe = await (typeof target === 'string' ? $(target) : target);
+  await iframe.waitForExist();
+
+  // `page.frame()` takes the window of the frame from `execute()`, which reads every
+  // property of a window from another realm - in Firefox 162+, `pushManager` of
+  // about:blank and srcdoc windows throws. WebDriver BiDi returns it as a reference.
+  const { result } = await browser.scriptCallFunction({
+    functionDeclaration: '(iframe) => iframe.contentWindow',
+    arguments: [{ sharedId: iframe.elementId }],
+    target: { context: handle },
+    awaitPromise: false,
+  });
+
+  return page.frame({ id: result.value.context });
 }
 
 export async function setCookieInBrowserContext(url, name, value = '') {
