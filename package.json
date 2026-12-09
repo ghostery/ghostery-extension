@@ -41,7 +41,7 @@
     "license-report": "^6.8.6",
     "prettier": "^3.10.1",
     "vite": "^8.4.1",
-    "web-ext": "^10.8.0"
+    "web-ext": "^10.9.0"
   },
   "dependencies": {
     "@duckduckgo/autoconsent": "^18.16.0",
