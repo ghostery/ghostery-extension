@@ -38,9 +38,14 @@ fileprivate enum Strings {
   #else
   static let shareMore = String(localized: "More ways to share", comment: "Button opening the share sheet of the system, with the message about Ghostery")
   #endif
+  // For the post on X
   static let message = String(localized: "Browse the web safer, faster & with less ads.\nGet Ghostery for your browser.", comment: "Message shared with the link to Ghostery, in two lines")
-  // For the email and the clipboard
-  static let messageWithLink = "\(message)\n\(URLs.ghostery.absoluteString)"
+
+  static let emailSubject = String(localized: "You should try Ghostery", comment: "Subject of the email sharing Ghostery")
+  static let shareMessage = String(localized: "Block ads, trackers & cookie pop-ups in your browser.\nGet Ghostery for free.", comment: "Message sharing Ghostery by email, by copying it and, on iPhones and iPads, with other apps. In two lines, followed by the link.")
+  // For the email, the clipboard and the other apps, with the link in its
+  // own paragraph below the message
+  static let messageWithLink = "\(shareMessage)\n\n\(URLs.ghostery.absoluteString)"
 }
 
 /// Sizes of the dialog, which differ between the Mac, iPhones and iPads
@@ -111,7 +116,7 @@ fileprivate enum URLs {
   static let x = shareURL("https://x.com/intent/post", ["text": Strings.message, "url": ghostery.absoluteString])
   static let linkedin = shareURL("https://www.linkedin.com/sharing/share-offsite/", ["url": ghostery.absoluteString])
   #if os(macOS)
-  static let email = shareURL("mailto:", ["body": Strings.messageWithLink])
+  static let email = shareURL("mailto:", ["subject": Strings.emailSubject, "body": Strings.messageWithLink])
   #endif
 
   private static func shareURL(_ base: String, _ query: KeyValuePairs<String, String>) -> URL {
@@ -184,8 +189,10 @@ struct SpreadTheWordDialog: View {
           #if os(macOS)
           shareButton(.shareMail, label: Strings.shareByEmail, layout: layout) { openURL(URLs.email) }
           #else
-          // The other ways to share of the device, like Messages or Mail
-          ShareLink(item: URLs.ghostery, message: Text(Strings.message)) {
+          // The other ways to share of the device, like Messages or Mail.
+          // The link is part of the text, as Mail puts a shared link above
+          // the message.
+          ShareLink(item: Strings.messageWithLink, subject: Text(Strings.emailSubject)) {
             Image(.shareSystem)
               .accessibilityHidden(true)
               .frame(width: Constants.buttonIconSize, height: Constants.buttonIconSize)
