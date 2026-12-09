@@ -2082,7 +2082,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weiter"
+            "value" : "Fortfahren"
           }
         },
         "es" : {
@@ -10604,7 +10604,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um zu prüfen, ob Ghostery in %@ aktiviert ist, erlaube den Zugriff auf den Ordner des Browsers. Klicke auf **Weiter** und dann im neuen Fenster auf **Zugriff erlauben**."
+            "value" : "Um zu überprüfen, ob Ghostery in %@ aktiviert ist, erlaube den Zugriff auf den jeweiligen Browserordner. Klicke auf **Fortfahren** und anschließend im sich öffnenden Fenster auf **Zugriff erlauben**."
           }
         },
         "es" : {
@@ -10616,7 +10616,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour vérifier si Ghostery est activé dans %@, autorisez l’accès au dossier du navigateur. Cliquez sur **Continuer**, puis sur **Autoriser l’accès** dans la fenêtre qui s’ouvre."
+            "value" : "Pour vérifier si Ghostery est activé dans %@, autorisez l’accès au dossier du navigateur concerné. Cliquez sur **Continuer**, puis sur **Autoriser l’accès** dans la fenêtre qui s’ouvre."
           }
         },
         "it" : {
@@ -10681,7 +10681,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um zu prüfen, ob Ghostery in %@ aktiviert ist, erlaube den Zugriff auf diesen Ordner. Ghostery prüft nur die eigene Erweiterung, und nichts verlässt deinen Mac."
+            "value" : "Um zu überprüfen, ob Ghostery in %@ aktiviert ist, erlaube den Zugriff auf diesen Ordner. Ghostery prüft nur die eigene Erweiterung, und nichts verlässt deinen Mac."
           }
         },
         "es" : {
