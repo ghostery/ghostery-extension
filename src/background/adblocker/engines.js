@@ -11,7 +11,7 @@
 
 import { store } from 'hybrids';
 
-import Options, { ENGINES } from '/store/options.js';
+import Options, { ENGINES, getFilterDistractions } from '/store/options.js';
 
 import { isWebkit } from '/utils/browser-info.js';
 import * as engines from '/utils/engines.js';
@@ -45,7 +45,7 @@ function getEnabledEngines(options) {
       list.push(engines.CUSTOM_ENGINE);
     }
 
-    if (Object.values(options.distractions).some(Boolean)) {
+    if (getFilterDistractions(options.distractions).length) {
       list.push(engines.DISTRACTIONS_ENGINE);
     }
 

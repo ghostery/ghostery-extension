@@ -13,7 +13,7 @@ import { store } from 'hybrids';
 import { CosmeticFilter, parseFilters } from '@ghostery/adblocker';
 import { xxh32 } from 'minixxh/xxh32';
 
-import Options from '/store/options.js';
+import Options, { getFilterDistractions } from '/store/options.js';
 
 import { DISTRACTIONS_ID_RANGE, getDynamicRulesIds } from '/utils/dnr.js';
 import convert from '/utils/dnr-converter.js';
@@ -52,9 +52,7 @@ function parseGenericScriptlet(line) {
 async function updateDistractions(distractions) {
   const filters = await fetchFilters();
 
-  const enabledFilters = Object.entries(distractions)
-    .filter(([, enabled]) => enabled)
-    .flatMap(([id]) => filters[id] || []);
+  const enabledFilters = getFilterDistractions(distractions).flatMap((id) => filters[id] || []);
 
   if (enabledFilters.length === 0) {
     engines.remove(engines.DISTRACTIONS_ENGINE);
@@ -131,12 +129,12 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 OptionsObserver.addListener('distractions', async (value, lastValue) => {
   try {
+    // Skip if no distraction with filters changed (on startup, if none is enabled)
+    if (getFilterDistractions(value).join() === getFilterDistractions(lastValue).join()) return;
+
     // On startup, skip if the engine is already initialized — onInstalled handles
     // stale engines after an extension update, so no checksum check is needed here.
-    if (!lastValue) {
-      if (!Object.values(value).some(Boolean)) return;
-      if (await engines.init(engines.DISTRACTIONS_ENGINE)) return;
-    }
+    if (!lastValue && (await engines.init(engines.DISTRACTIONS_ENGINE))) return;
 
     await updateDistractions(value);
   } catch (e) {

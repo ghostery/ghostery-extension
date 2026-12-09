@@ -152,6 +152,9 @@
   "automatically_rejects_cookie_consent_notices_": {
     "message": "Automatically rejects cookie consent notices."
   },
+  "automatically_skip_sponsored_segments_in_videos__uses_community_data_from_sponsorblock__@_0___": {
+    "message": "Automatically skip sponsored segments in videos. Uses community data from SponsorBlock ($${0})."
+  },
   "back": {
     "message": "Back"
   },
@@ -1165,6 +1168,21 @@
   },
   "something_wrong_": {
     "message": "Something wrong?"
+  },
+  "sponsorblock_segment": {
+    "message": "Sponsored segment",
+    "description": "Label shown next to the time in the YouTube player when a sponsored segment is hovered on the timeline"
+  },
+  "sponsorblock_skipped": {
+    "message": "Sponsor skipped",
+    "description": "Notification shown in the YouTube player after a sponsored segment was skipped"
+  },
+  "sponsorblock_undo": {
+    "message": "Undo",
+    "description": "Button in the YouTube player notification, which goes back to the skipped sponsored segment"
+  },
+  "sponsored_video_segments": {
+    "message": "Sponsored video segments"
   },
   "start_browsing": {
     "message": "Start browsing"

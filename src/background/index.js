@@ -33,6 +33,7 @@ import './serp.js';
 import './report-issue.js';
 import './pause-assistant.js';
 import './youtube.js';
+import './sponsorblock.js';
 
 import './whats-new.js';
 

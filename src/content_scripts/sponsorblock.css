@@ -1,0 +1,51 @@
+/**
+ * Ghostery Browser Extension
+ * https://www.ghostery.com/
+ *
+ * Copyright 2017-present Ghostery GmbH. All rights reserved.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0
+ */
+
+/* The markers follow the size of the YouTube progress bar, which grows when it is hovered */
+ghostery-sponsorblock-markers {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  transform: scaleY(0.667);
+  transition: transform 0.1s;
+}
+
+.ytp-progress-bar-container:hover ghostery-sponsorblock-markers,
+.ytp-drag ghostery-sponsorblock-markers {
+  transform: none;
+}
+
+.ad-showing ghostery-sponsorblock-markers {
+  display: none;
+}
+
+ghostery-sponsorblock-markers > div {
+  position: absolute;
+  height: 100%;
+  background: #00d400;
+}
+
+ghostery-sponsorblock-label {
+  flex-shrink: 0;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+ghostery-sponsorblock-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #00d400;
+}

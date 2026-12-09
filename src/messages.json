@@ -4,5 +4,17 @@
   },
   "manifest_short_description": {
     "message": "Fast, private, and ad-free browsing you can trust!"
+  },
+  "sponsorblock_skipped": {
+    "message": "Sponsor skipped",
+    "description": "Notification shown in the YouTube player after a sponsored segment was skipped"
+  },
+  "sponsorblock_undo": {
+    "message": "Undo",
+    "description": "Button in the YouTube player notification, which goes back to the skipped sponsored segment"
+  },
+  "sponsorblock_segment": {
+    "message": "Sponsored segment",
+    "description": "Label shown next to the time in the YouTube player when a sponsored segment is hovered on the timeline"
   }
 }

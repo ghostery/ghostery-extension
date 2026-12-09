@@ -358,3 +358,9 @@ export function getPausedDetails(options, hostname) {
       return null;
   }
 }
+
+// Returns the enabled distractions, which are removed with filters
+// (unlike sponsored video segments, which are skipped by their own feature)
+export function getFilterDistractions(distractions = {}) {
+  return Object.keys(distractions).filter((id) => distractions[id] && id !== 'sponsorBlock');
+}

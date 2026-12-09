@@ -72,6 +72,12 @@
       "run_at": "document_start"
     },
     {
+      "js": ["content_scripts/sponsorblock.js"],
+      "css": ["content_scripts/sponsorblock.css"],
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "run_at": "document_start"
+    },
+    {
       "js": ["content_scripts/main-world/gpc.js"],
       "run_at": "background_execute_script"
     },

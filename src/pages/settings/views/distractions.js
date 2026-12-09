@@ -37,6 +37,12 @@ const DISTRACTIONS = [
     websites: ['youtube.com', 'instagram.com', 'facebook.com'],
   },
   {
+    id: 'sponsorBlock',
+    title: msg`Sponsored video segments`,
+    description: msg`Automatically skip sponsored segments in videos. Uses community data from SponsorBlock (${'https://sponsor.ajay.app'}).`,
+    websites: ['youtube.com'],
+  },
+  {
     id: 'browserPrompts',
     title: msg`Browser promotions`,
     description: msg`Hide browser prompts that interrupt your browsing.`,
