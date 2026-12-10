@@ -42,9 +42,8 @@ const close = notifications.setupNotificationPage(390);
 mount(document.body, {
   render: () => html`
     <template layout="block overflow">
-      <ui-notification-dialog onclose="${close}">
+      <ui-notification-dialog img="${imageUrl}" onclose="${close}">
         <span slot="title">Pin Ghostery – Take back control</span>
-        <img src="${imageUrl}" alt="What's New" style="border-radius:8px" />
         <ui-text layout="block:center" color="secondary">
           See every tracker Ghostery stops in real time.
         </ui-text>

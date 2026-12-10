@@ -17,6 +17,9 @@
   "1_hour": {
     "message": "1시간"
   },
+  "500_youtube_visits__zero_ads": {
+    "message": "YouTube 방문 500회, 광고 0개"
+  },
   "a_calmer_web_isn_t_only_about_privacy__it_s_about_attention_too_": {
     "message": "더 차분한 웹은 비단 프라이버시만의 문제가 아닙니다. 관심도 중요합니다."
   },
@@ -330,6 +333,9 @@
   "copied_to_clipboard": {
     "message": "클립보드에 복사됨"
   },
+  "copy_link": {
+    "message": "링크 복사"
+  },
   "cosmetic_filters__@_0_": {
     "message": "시각 필터: $${0}"
   },
@@ -628,6 +634,10 @@
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
     "message": "Ghostery가 마음에 드셨다면 저희 제품을 함께 개선해보지 않으시겠습니까?"
   },
+  "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
+    "message": "안녕하세요!<br><br>Ghostery 덕분에 YouTube를 광고 없이 보고 있어요. 무료이고 설정은 1분이면 끝나요:<br>$${0}",
+    "description": "Email sharing Ghostery with a link, <br> is a line break"
+  },
   "hide": {
     "message": "숨기기"
   },
@@ -698,6 +708,9 @@
   "keep_disabled": {
     "message": "계속 꺼두기"
   },
+  "know_someone_who_loves_youtube_as_much_as_you_do_": {
+    "message": "주변에 당신만큼 YouTube를 좋아하는 사람이 있나요?"
+  },
   "last_24_hours": {
     "message": "지난 24시간"
   },
@@ -745,6 +758,9 @@
   },
   "light": {
     "message": "라이트"
+  },
+  "link_copied": {
+    "message": "링크 복사됨"
   },
   "load_more": {
     "message": "더 보기"
@@ -1091,6 +1107,9 @@
   "send": {
     "message": "보내기"
   },
+  "send_email": {
+    "message": "이메일 보내기"
+  },
   "sentry_sdk_is_in_use_to_gather_and_send_the_reports__but_sentry_does_only_receive_information_above___no_two_requests_can_be_linked_with_one_another_and_browser_ip_is_never_shared_with_sentry_": {
     "message": "Sentry SDK는 위 정보만을 토대로 보고서를 전송하기 위해 사용됩니다. 요청이 여러 개 전송되더라도 각각은 연관성을 가지지 않으며 IP주소는 Sentry와 공유되지 않습니다."
   },
@@ -1112,8 +1131,14 @@
   "share_a_review": {
     "message": "리뷰 공유"
   },
+  "share_ghostery": {
+    "message": "Ghostery 공유"
+  },
   "share_ghostery_zap": {
     "message": "Ghostery Zap 공유"
+  },
+  "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
+    "message": "깔끔하고 광고 없이 끊김 없는 Ghostery 경험을 공유하세요."
   },
   "short_video_feeds": {
     "message": "짧은 동영상 피드"
@@ -1534,6 +1559,10 @@
   },
   "youtube_blocking_you_from_watching_ad_free_videos_": {
     "message": "YouTube에서 광고없이 동영상을 보지 못하도록 하나요?"
+  },
+  "youtube_without_ads": {
+    "message": "광고 없는 YouTube",
+    "description": "Subject of an email sharing Ghostery"
   },
   "zoom_in": {
     "message": "확대"

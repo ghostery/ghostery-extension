@@ -29,7 +29,12 @@ const Notification = {
     },
     async set(id, values) {
       const notifications = await loadFromStorage();
-      notifications[values.id] = safeForStorage(values);
+
+      if (values) {
+        notifications[values.id] = safeForStorage(values);
+      } else {
+        delete notifications[id];
+      }
 
       await chrome.storage.local.set({ notifications });
 

@@ -87,6 +87,12 @@ function createClearConfigDomain(name) {
   };
 }
 
+function createClearNotification(notification) {
+  return async () => {
+    await store.set(notification, null);
+  };
+}
+
 function refresh(host) {
   host.counter += 1;
 
@@ -146,6 +152,9 @@ export default {
                         </div>
                         <div layout="column gap">
                           <ui-text type="label-m">Domains</ui-text>
+                          <ui-text type="body-xs" color="tertiary">
+                            Click a domain to remove its stored state
+                          </ui-text>
                           <div layout="row:wrap gap">
                             ${
                               Object.entries(config.domains)
@@ -259,6 +268,9 @@ export default {
                   html`
                     <div layout="column gap items:start" translate="no">
                       <ui-text type="headline-s">Notifications</ui-text>
+                      <ui-text type="body-xs" color="tertiary">
+                        Click a notification to remove its stored state
+                      </ui-text>
                       <div layout="row:wrap gap">
                         ${
                           notifications.length === 0 &&
@@ -269,11 +281,19 @@ export default {
                           `
                         }
                         ${notifications.map(
-                          ({ id, shown, lastShownAt }) => html`
-                            <ui-text type="body-m" color="secondary">
-                              <ui-text type="label-m">${id}:</ui-text>
-                              ${shown}
-                              ${!!lastShownAt && `(${longDateFormatter.format(new Date(lastShownAt))})`}
+                          (notification) => html`
+                            <ui-text
+                              type="body-m"
+                              color="secondary"
+                              onclick="${createClearNotification(notification)}"
+                              style="cursor: pointer;"
+                            >
+                              <ui-text type="label-m">${notification.id}:</ui-text>
+                              ${notification.shown}
+                              ${
+                                !!notification.lastShownAt &&
+                                `(${longDateFormatter.format(new Date(notification.lastShownAt))})`
+                              }
                             </ui-text>
                           `,
                         )}

@@ -17,6 +17,9 @@
   "1_hour": {
     "message": "1 ora"
   },
+  "500_youtube_visits__zero_ads": {
+    "message": "500 visite su YouTube, zero pubblicità"
+  },
   "a_calmer_web_isn_t_only_about_privacy__it_s_about_attention_too_": {
     "message": "Un web più tranquillo non riguarda solo la privacy. Riguarda anche l'attenzione."
   },
@@ -330,6 +333,9 @@
   "copied_to_clipboard": {
     "message": "Copiato negli appunti"
   },
+  "copy_link": {
+    "message": "Copia link"
+  },
   "cosmetic_filters__@_0_": {
     "message": "Filtri cosmetici: $${0}"
   },
@@ -628,6 +634,10 @@
   "hey__do_you_enjoy_ghostery_and_want_to_support_our_work_": {
     "message": "Ti piace Ghostery e vorresti supportare il nostro lavoro?"
   },
+  "hi__br__br_i_watch_youtube_without_ads_thanks_to_ghostery__it_s_free_and_takes_a_minute_to_set_up__br_@_0_": {
+    "message": "Ciao,<br><br>guardo YouTube senza pubblicità grazie a Ghostery. È gratuito e si configura in un minuto:<br>$${0}",
+    "description": "Email sharing Ghostery with a link, <br> is a line break"
+  },
   "hide": {
     "message": "Nascondi"
   },
@@ -698,6 +708,9 @@
   "keep_disabled": {
     "message": "Mantieni disabilitato"
   },
+  "know_someone_who_loves_youtube_as_much_as_you_do_": {
+    "message": "Conosci qualcuno che ama YouTube quanto te?"
+  },
   "last_24_hours": {
     "message": "Ultime 24 ore"
   },
@@ -745,6 +758,9 @@
   },
   "light": {
     "message": "Chiaro"
+  },
+  "link_copied": {
+    "message": "Link copiato"
   },
   "load_more": {
     "message": "Carica altro"
@@ -1091,6 +1107,9 @@
   "send": {
     "message": "Invia"
   },
+  "send_email": {
+    "message": "Invia email"
+  },
   "sentry_sdk_is_in_use_to_gather_and_send_the_reports__but_sentry_does_only_receive_information_above___no_two_requests_can_be_linked_with_one_another_and_browser_ip_is_never_shared_with_sentry_": {
     "message": "L'SDK di Sentry è utilizzato per raccogliere e inviare i rapporti, ma Sentry riceve solo le informazioni sopra indicate - nessuna delle due richieste può essere collegata l'una all'altra e l'IP del browser non viene mai condiviso con Sentry."
   },
@@ -1112,8 +1131,14 @@
   "share_a_review": {
     "message": "Condividi una recensione"
   },
+  "share_ghostery": {
+    "message": "Condividi Ghostery"
+  },
   "share_ghostery_zap": {
     "message": "Condividi Ghostery Zap"
+  },
+  "share_the_ghostery_experience__clean__ad_free__uninterrupted_": {
+    "message": "Condividi l'esperienza Ghostery: pulita, senza pubblicità, senza interruzioni."
   },
   "short_video_feeds": {
     "message": "Feed di brevi video"
@@ -1534,6 +1559,10 @@
   },
   "youtube_blocking_you_from_watching_ad_free_videos_": {
     "message": "YouTube ti blocca la visione dei video senza pubblicità?"
+  },
+  "youtube_without_ads": {
+    "message": "YouTube senza pubblicità",
+    "description": "Subject of an email sharing Ghostery"
   },
   "zoom_in": {
     "message": "Ingrandisci"

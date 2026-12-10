@@ -15,12 +15,31 @@ const WALL_SELECTORS = [
 
   'yt-playability-error-supported-renderers#error-screen ytd-enforcement-message-view-model',
   'tp-yt-paper-dialog .ytd-enforcement-message-view-model',
+
+  // Mobile site (m.youtube.com), shown in a dialog or in the player
+  'yt-enforcement-message-view-model > div',
 ];
 
 const AD_SELECTORS = ['.html5-video-player.ad-showing'];
 
-// DEBUG: Add the app selector to test the wall
-if (__DEBUG__) WALL_SELECTORS.push('ytd-app');
+// The main player's video (desktop and mobile site), other players show previews
+const VIDEO_SELECTORS = ['#movie_player video'];
+
+// The YouTube Premium logo, which replaces the regular one for its members (desktop and mobile site)
+const PREMIUM_SELECTORS = ['ytd-logo[is-red-logo]', 'c3-icon.full-logo-red'];
+
+// DEBUG: Add the homepage selectors to test the wall without blocking other notifications
+if (__DEBUG__) {
+  WALL_SELECTORS.push(
+    'ytd-browse[page-subtype="home"]:not([hidden])',
+    'ytm-browse [tab-identifier="FEwhat_to_watch"]',
+  );
+}
+
+// The mobile site (m.youtube.com) is a different app, which dispatches its own navigation events
+const MOBILE = location.hostname === 'm.youtube.com';
+const NAVIGATE_START_EVENT = MOBILE ? 'state-navigatestart' : 'yt-navigate-start';
+const NAVIGATE_FINISH_EVENT = MOBILE ? 'state-navigateend' : 'yt-navigate-finish';
 
 function detectWall(cb) {
   let timeout = null;
@@ -41,10 +60,14 @@ function detectWall(cb) {
     }, 1000 /* 1 second delay */);
   });
 
-  document.addEventListener('yt-navigate-start', () => {
-    clearTimeout(timeout);
-    timeout = null;
-  });
+  window.addEventListener(
+    NAVIGATE_START_EVENT,
+    () => {
+      clearTimeout(timeout);
+      timeout = null;
+    },
+    { capture: true },
+  );
 
   document.addEventListener('DOMContentLoaded', () => {
     observer.observe(document.body, {
@@ -82,6 +105,32 @@ function detectAd(cb) {
   });
 }
 
+function detectVisit(cb) {
+  // YouTube is a single-page app, so it fires the event
+  // after the first load and after each in-app navigation
+  window.addEventListener(NAVIGATE_FINISH_EVENT, () => cb(), { capture: true });
+}
+
+function detectVideoEnd(cb) {
+  // Media events do not bubble, so the listener uses the capture phase
+  document.addEventListener(
+    'ended',
+    (event) => {
+      // Skip other players (like previews), ads, videos outside of the watch page
+      // and YouTube Premium members, who watch without ads anyway
+      if (
+        event.target.matches(VIDEO_SELECTORS) &&
+        location.pathname === '/watch' &&
+        !document.querySelector(AD_SELECTORS) &&
+        !document.querySelector(PREMIUM_SELECTORS)
+      ) {
+        cb();
+      }
+    },
+    { capture: true },
+  );
+}
+
 if (!chrome.extension.inIncognitoContext) {
   if (__CHROMIUM__) {
     detectAd(() => {
@@ -93,11 +142,19 @@ if (!chrome.extension.inIncognitoContext) {
     chrome.runtime.sendMessage({ action: 'youtube:wall' });
 
     window.addEventListener(
-      'yt-navigate-start',
+      NAVIGATE_START_EVENT,
       () => {
         chrome.runtime.sendMessage({ action: 'youtube:navigate' });
       },
       { once: true, capture: true },
     );
+  });
+
+  detectVisit(() => {
+    chrome.runtime.sendMessage({ action: 'youtube:visit' });
+  });
+
+  detectVideoEnd(() => {
+    chrome.runtime.sendMessage({ action: 'youtube:video-end' });
   });
 }

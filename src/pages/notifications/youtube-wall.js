@@ -9,15 +9,16 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0
  */
 
-import { mount, html } from 'hybrids';
+import { mount, html, store } from 'hybrids';
 import '/ui/index.js';
 
+import Youtube from '/store/youtube.js';
 import * as notifications from '/utils/notifications.js';
 
 const close = notifications.setupNotificationPage(420);
 
 async function dontAsk() {
-  await chrome.storage.local.set({ youtubeDontAsk: true });
+  await store.set(Youtube, { wall: false });
   close();
 }
 
