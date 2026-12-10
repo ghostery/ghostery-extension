@@ -22,6 +22,9 @@ const WALL_SELECTORS = [
 
 const AD_SELECTORS = ['.html5-video-player.ad-showing'];
 
+// The main player's video (desktop and mobile site), other players show previews
+const VIDEO_SELECTORS = ['#movie_player video'];
+
 // The YouTube Premium logo, which replaces the regular one for its members (desktop and mobile site)
 const PREMIUM_SELECTORS = ['ytd-logo[is-red-logo]', 'c3-icon.full-logo-red'];
 
@@ -112,10 +115,11 @@ function detectVideoEnd(cb) {
   // Media events do not bubble, so the listener uses the capture phase
   document.addEventListener(
     'ended',
-    () => {
-      // Skip ads, videos outside of the watch page (like previews)
+    (event) => {
+      // Skip other players (like previews), ads, videos outside of the watch page
       // and YouTube Premium members, who watch without ads anyway
       if (
+        event.target.matches(VIDEO_SELECTORS) &&
         location.pathname === '/watch' &&
         !document.querySelector(AD_SELECTORS) &&
         !document.querySelector(PREMIUM_SELECTORS)

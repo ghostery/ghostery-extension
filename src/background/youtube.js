@@ -78,9 +78,9 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
 
     case 'youtube:visit': {
       (async () => {
-        // Visits with Ghostery paused show ads, so they don't count
+        // Visits with ad blocking off or Ghostery paused show ads, so they don't count
         const options = await store.resolve(Options);
-        if (getPausedDetails(options, hostname)) return;
+        if (!options.blockAds || getPausedDetails(options, hostname)) return;
 
         countVisit();
       })();
@@ -90,9 +90,9 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
 
     case 'youtube:video-end': {
       (async () => {
-        // The notification claims zero ads, which isn't true with Ghostery paused
+        // The notification claims zero ads, which isn't true with ad blocking off or Ghostery paused
         const options = await store.resolve(Options);
-        if (getPausedDetails(options, hostname)) return;
+        if (!options.blockAds || getPausedDetails(options, hostname)) return;
 
         const { visits } = await store.resolve(Youtube);
 
