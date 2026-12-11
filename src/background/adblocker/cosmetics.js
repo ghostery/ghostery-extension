@@ -20,10 +20,9 @@ import FilteringDebug from '/store/filtering-debug.js';
 import * as engines from '/utils/engines.js';
 import * as OptionsObserver from '/utils/options-observer.js';
 import { parseWithCache } from '/utils/request.js';
-import { isUserScriptsSupported } from '/utils/user-scripts.js';
 
 import { setup } from './engines.js';
-import { contentScripts } from './content-scripts.js';
+import { contentScriptsRegistry } from './content-scripts.js';
 import { FramesHierarchy } from './ancestors.js';
 
 function resolveInjectionTarget(details) {
@@ -46,8 +45,6 @@ const scriptletGlobals = {
   warOrigin: chrome.runtime.getURL('/rule_resources/redirects/empty').slice(0, -6),
 };
 
-const USER_SCRIPTS = __CHROMIUM__ && isUserScriptsSupported();
-
 // Registered scripts take code, so run() is serialized once; executeScript() takes it as is.
 const runPrefix = `(${run})(${JSON.stringify(scriptletGlobals)}, `;
 const runCode = (calls) => `${runPrefix}${JSON.stringify(calls)});`;
@@ -69,14 +66,6 @@ if (__CHROMIUM__) {
     .catch(() => {});
 }
 
-function rememberInjectedDocument(documentId) {
-  injectedDocuments.add(documentId);
-  if (injectedDocuments.size > 1000) {
-    injectedDocuments.delete(injectedDocuments.values().next().value);
-  }
-  chrome.storage.session.set({ [INJECTED_DOCUMENTS_KEY]: [...injectedDocuments] }).catch(() => {});
-}
-
 // Filter lists percent-encode characters like "," that would otherwise split arguments,
 // which the adblocker's own injection template decodes as well. A malformed sequence
 // falls back to the raw value, as throwing here would abort the injection for the page.
@@ -91,7 +80,7 @@ function decodeArgument(arg) {
 async function injectScriptlets(filters, hostname, domain, details) {
   // Unlike Firefox's contentScripts (matchAboutBlank), chrome.userScripts cannot reach
   // local frames (about:blank, srcdoc), so their documents are injected per-frame.
-  const useRegistry = __FIREFOX__ || (USER_SCRIPTS && !details.localFrame);
+  const useRegistry = contentScriptsRegistry && !(__CHROMIUM__ && details.localFrame);
 
   if (__CHROMIUM__) {
     if (filters.length === 0 && !useRegistry) return;
@@ -157,25 +146,29 @@ async function injectScriptlets(filters, hostname, domain, details) {
 
   if (useRegistry) {
     if (scriptletsByWorld.MAIN || scriptletsByWorld.ISOLATED) {
-      if (!contentScripts.isRegistered(hostname)) {
-        contentScripts.register(hostname, scriptletsByWorld);
-      }
+      contentScriptsRegistry.register(hostname, scriptletsByWorld);
     } else {
-      contentScripts.unregister(hostname);
+      contentScriptsRegistry.unregister(hostname);
     }
   }
 
-  if (__FIREFOX__) return;
+  if (__CHROMIUM__) {
+    // The documentId echoed back by executeScript proves the injection landed; persist it so
+    // the dedupe outlives a service-worker restart. If nothing landed, release the reservation.
+    const results = await Promise.all(injections);
+    const injectedDocumentId = results.flat().find((result) => result?.documentId)?.documentId;
 
-  // The documentId echoed back by executeScript proves the injection landed; persist it so
-  // the dedup outlives a service-worker restart. If nothing landed, release the reservation.
-  const results = await Promise.all(injections);
-  const injectedDocumentId = results.flat().find((result) => result?.documentId)?.documentId;
-
-  if (injectedDocumentId) {
-    rememberInjectedDocument(injectedDocumentId);
-  } else if (details.documentId) {
-    injectedDocuments.delete(details.documentId);
+    if (injectedDocumentId) {
+      injectedDocuments.add(injectedDocumentId);
+      if (injectedDocuments.size > 1000) {
+        injectedDocuments.delete(injectedDocuments.values().next().value);
+      }
+      chrome.storage.session
+        .set({ [INJECTED_DOCUMENTS_KEY]: [...injectedDocuments] })
+        .catch(() => {});
+    } else if (details.documentId) {
+      injectedDocuments.delete(details.documentId);
+    }
   }
 }
 
@@ -234,7 +227,7 @@ async function injectCosmetics(details, config) {
   const domain = parsed.domain || '';
   const hostname = parsed.hostname || '';
 
-  if ((__FIREFOX__ || USER_SCRIPTS) && scriptletsOnly && contentScripts.isRegistered(hostname)) {
+  if (scriptletsOnly && contentScriptsRegistry?.isRegistered(hostname)) {
     return;
   }
 
@@ -270,7 +263,7 @@ async function injectCosmetics(details, config) {
         { domain, hostname },
       );
 
-      if (!__FIREFOX__) {
+      if (__CHROMIUM__) {
         ancestors = framesHierarchy.ancestorsOf(tabId, frameId);
       }
     } else if (__FIREFOX__ && isBootstrap) {
@@ -404,7 +397,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 });
 
-if (__FIREFOX__ || USER_SCRIPTS) {
+if (contentScriptsRegistry) {
   OptionsObserver.addListener(function contentScriptScriptlets(options, lastOptions) {
     if (!lastOptions) return; // skipped on startup (persisted registrations are still valid)
 
@@ -413,7 +406,7 @@ if (__FIREFOX__ || USER_SCRIPTS) {
       Object.keys(options.paused).some((id) => !lastOptions.paused[id]) ||
       Object.keys(lastOptions.zapped).some((id) => !options.zapped[id])
     ) {
-      contentScripts.unregisterAll(options);
+      contentScriptsRegistry.unregisterAll(options);
     }
   });
 
@@ -423,9 +416,17 @@ if (__FIREFOX__ || USER_SCRIPTS) {
     },
     { url: [{ urlPrefix: 'http://' }, { urlPrefix: 'https://' }] },
   );
+
+  if (__CHROMIUM__) {
+    // Registrations persist across restarts; engine changes refresh them in reloadMainEngine().
+    const refresh = () => contentScriptsRegistry.unregisterAll();
+
+    chrome.runtime.onStartup.addListener(refresh);
+    chrome.runtime.onInstalled.addListener(refresh);
+  }
 }
 
-if (!__FIREFOX__) {
+if (__CHROMIUM__) {
   chrome.webRequest?.onResponseStarted.addListener(
     (details) => {
       if (details.tabId === -1) return;
@@ -437,11 +438,4 @@ if (!__FIREFOX__) {
     },
     { urls: ['http://*/*', 'https://*/*'] },
   );
-}
-
-if (USER_SCRIPTS) {
-  // Registrations persist across restarts; engine changes refresh them in reloadMainEngine().
-  const refresh = () => contentScripts.unregisterAll();
-  chrome.runtime.onStartup.addListener(refresh);
-  chrome.runtime.onInstalled.addListener(refresh);
 }

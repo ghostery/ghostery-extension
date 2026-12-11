@@ -11,6 +11,8 @@
 
 import { getPausedDetails } from '/store/options.js';
 
+import { isUserScriptsSupported } from '/utils/user-scripts.js';
+
 // unregisterAll() drops every registration, or with options only the ones of paused hostnames
 function shouldUnregister(options, hostname) {
   return !options || getPausedDetails(options, hostname);
@@ -20,10 +22,10 @@ const firefoxRegistry = (() => {
   const map = new Map();
   return {
     async register(hostname, scriptletsByWorld) {
-      this.unregister(hostname);
+      if (this.isRegistered(hostname)) return;
 
-      // Reserve synchronously so a concurrent onCommitted register() short-circuits on
-      // isRegistered() instead of registering the hostname again and injecting twice.
+      // Reserve synchronously so a concurrent onCommitted register() returns early
+      // instead of registering the hostname again and injecting twice.
       const registered = [];
       map.set(hostname, registered);
 
@@ -86,10 +88,14 @@ function userScriptHostname(id) {
 const chromiumRegistry =
   __CHROMIUM__ &&
   (() => {
+    if (!isUserScriptsSupported()) return null;
+
     const registered = new Set();
     return {
       async register(hostname, scriptletsByWorld) {
-        // Reserve synchronously so a concurrent register() short-circuits on isRegistered().
+        if (this.isRegistered(hostname)) return;
+
+        // Reserve synchronously so a concurrent register() returns early.
         registered.add(hostname);
 
         const jobs = [];
@@ -160,4 +166,5 @@ const chromiumRegistry =
 
 // browser.contentScripts (Firefox) and chrome.userScripts (Chromium) fill the same role;
 // the rest of the adblocker treats whichever one this resolves to as "content scripts".
-export const contentScripts = __FIREFOX__ ? firefoxRegistry : chromiumRegistry;
+// Without user scripts allowed on Chromium it is null, and scriptlets are injected per document.
+export const contentScriptsRegistry = __FIREFOX__ ? firefoxRegistry : chromiumRegistry;

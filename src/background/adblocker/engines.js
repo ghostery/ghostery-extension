@@ -18,14 +18,11 @@ import * as engines from '/utils/engines.js';
 import * as trackerdb from '/utils/trackerdb.js';
 import * as OptionsObserver from '/utils/options-observer.js';
 import asyncSetup from '/utils/setup.js';
-import { isUserScriptsSupported } from '/utils/user-scripts.js';
 
 import { updateDNRRulesForExceptions } from '../exceptions.js';
 import { updateFilterLists } from '../custom-filters/index.js';
 
-import { contentScripts } from './content-scripts.js';
-
-const USER_SCRIPTS = __CHROMIUM__ && isUserScriptsSupported();
+import { contentScriptsRegistry } from './content-scripts.js';
 
 function getEnabledEngines(options) {
   if (options.terms) {
@@ -94,9 +91,8 @@ export async function reloadMainEngine() {
     console.info('[adblocker] Main engine reloaded with no filters');
   }
 
-  if (__FIREFOX__ || USER_SCRIPTS) {
-    contentScripts.unregisterAll();
-  }
+  // Unregister all content scripts to ensure they are re-registered with the updated main engine
+  contentScriptsRegistry?.unregisterAll();
 }
 
 let updating = false;
