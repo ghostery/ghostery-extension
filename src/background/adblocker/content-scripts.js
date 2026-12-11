@@ -9,6 +9,13 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0
  */
 
+import { getPausedDetails } from '/store/options.js';
+
+// unregisterAll() drops every registration, or with options only the ones of paused hostnames
+function shouldUnregister(options, hostname) {
+  return !options || getPausedDetails(options, hostname);
+}
+
 const firefoxRegistry = (() => {
   const map = new Map();
   return {
@@ -51,9 +58,9 @@ const firefoxRegistry = (() => {
       }
       map.delete(hostname);
     },
-    unregisterAll() {
+    unregisterAll(options) {
       for (const hostname of map.keys()) {
-        this.unregister(hostname);
+        if (shouldUnregister(options, hostname)) this.unregister(hostname);
       }
     },
   };
@@ -65,6 +72,14 @@ const USER_SCRIPTS_NAMESPACE = 'ghostery-scriptlet';
 
 function userScriptId(hostname, world) {
   return `${USER_SCRIPTS_NAMESPACE}:${world}:${hostname}`;
+}
+
+// The hostname of a userScriptId(), or undefined for an id of another user script
+function userScriptHostname(id) {
+  for (const world of ['MAIN', 'ISOLATED']) {
+    const prefix = userScriptId('', world);
+    if (id.startsWith(prefix)) return id.slice(prefix.length);
+  }
 }
 
 // __CHROMIUM__ guard so chrome.userScripts is tree-shaken from the Firefox build.
@@ -120,22 +135,22 @@ const chromiumRegistry =
           chrome.userScripts.unregister({ ids: [userScriptId(hostname, world)] }).catch(() => {});
         }
       },
-      unregisterAll() {
-        registered.clear();
+      unregisterAll(options) {
+        for (const hostname of registered) {
+          if (shouldUnregister(options, hostname)) registered.delete(hostname);
+        }
+
         chrome.userScripts.getScripts().then((scripts) => {
-          // A hostname re-registered while getScripts was in flight already carries fresh
-          // code; purging it would leave isRegistered() true with no registration behind it.
-          const keep = new Set(
-            [...registered].flatMap((hostname) => [
-              userScriptId(hostname, 'MAIN'),
-              userScriptId(hostname, 'ISOLATED'),
-            ]),
-          );
-          const ids = scripts
-            .filter((s) => s.id.startsWith(USER_SCRIPTS_NAMESPACE) && !keep.has(s.id))
-            .map((s) => s.id);
-          // An id removed since the snapshot would reject a batch call and keep the rest alive.
-          for (const id of ids) {
+          for (const { id } of scripts) {
+            const hostname = userScriptHostname(id);
+
+            // A hostname re-registered while getScripts was in flight already carries fresh
+            // code; purging it would leave isRegistered() true with no registration behind it.
+            if (!hostname || registered.has(hostname) || !shouldUnregister(options, hostname)) {
+              continue;
+            }
+
+            // An id removed since the snapshot would reject a batch call and keep the rest alive.
             chrome.userScripts.unregister({ ids: [id] }).catch(() => {});
           }
         }, console.warn);
