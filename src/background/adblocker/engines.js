@@ -155,7 +155,7 @@ export const setup = asyncSetup('adblocker', [
     const enabledEngines = getEnabledEngines(options);
     const lastEnabledEngines = lastOptions && getEnabledEngines(lastOptions);
 
-    // Enabled engines changed (they might contain outdated filters)
+    // Enabled engines changed
     const enginesChanged =
       lastEnabledEngines &&
       (enabledEngines.length !== lastEnabledEngines.length ||
@@ -168,14 +168,14 @@ export const setup = asyncSetup('adblocker', [
       await reloadMainEngine();
     }
 
-    // Re-resolve `filtersUpdatedAt` as the above `reloadMainEngine` call might have updated it
+    // Re-resolve `filtersUpdatedAt` as the value might have changed in previous observer calls
     const { filtersUpdatedAt } = await store.resolve(Options);
 
-    // Update engine filters:
-    // * when engines changed, so there might be re-enabled engines with outdated filters
-    // * when filters are outdated (older than 1 hour)
-    if (enginesChanged || filtersUpdatedAt < Date.now() - UPDATE_ENGINES_DELAY) {
-      await updateEngines();
+    // Update engine filters when they are outdated (older than 1 hour). The update runs
+    // in the background, so the setup (which requests wait for) is done as soon as the
+    // main engine is ready
+    if (filtersUpdatedAt < Date.now() - UPDATE_ENGINES_DELAY) {
+      updateEngines().catch((e) => console.error('[adblocker] Failed to update engines', e));
     }
   }),
 ]);
