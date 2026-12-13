@@ -36,7 +36,8 @@ export default async function convert(filters) {
     if (chrome.offscreen) closeOffscreenDocument();
   }
 
-  for (const [index, rule] of result.rules.entries()) {
+  const rules = [];
+  for (const rule of result.rules) {
     if (rule.condition.regexFilter) {
       const { isSupported, reason } = await chrome.declarativeNetRequest.isRegexSupported({
         regex: rule.condition.regexFilter,
@@ -46,10 +47,12 @@ export default async function convert(filters) {
         result.errors.push(
           `Could not apply a custom filter as "${rule.condition.regexFilter}" is a not supported regexp due to: ${reason}`,
         );
-        result.rules.splice(index, 1);
+        continue;
       }
     }
+    rules.push(rule);
   }
+  result.rules = rules;
 
   return result;
 }
