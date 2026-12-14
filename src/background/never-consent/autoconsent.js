@@ -24,7 +24,9 @@ import { parseWithCache } from '/utils/request.js';
 // Maps the user's automatic action to autoconsent's heuristic level
 const HEURISTIC_MODES = {
   optOut: 'reject',
-  optIn: 'tier2',
+  // Opt in is not yet implemented for heuristic popups, as the library throws
+  // https://github.com/duckduckgo/autoconsent/blob/main/lib/cmps/base.ts#L489-L491
+  optIn: 'off',
 };
 
 async function initialize(msg, sender) {
