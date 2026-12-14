@@ -33,3 +33,10 @@ export function findParentDomain(record, hostname = '') {
   }
   return bestMatch;
 }
+
+/*
+ * Returns true if the hostname is the domain or one of its subdomains.
+ */
+export function matchesDomain(hostname, domain) {
+  return hostname === domain || hostname.endsWith(`.${domain}`);
+}

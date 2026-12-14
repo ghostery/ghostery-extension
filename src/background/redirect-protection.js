@@ -20,6 +20,7 @@ import {
   REDIRECT_PROTECTION_EXCEPTIONS_ID_RANGE,
   REDIRECT_PROTECTION_SESSION_OFFSET,
 } from '/utils/dnr.js';
+import { matchesDomain } from '/utils/domains.js';
 import AutoSyncingMap from '/utils/map.js';
 import * as OptionsObserver from '/utils/options-observer.js';
 
@@ -105,7 +106,9 @@ export function getRedirectProtectionUrl(url, hostname, options) {
   }
 
   if (
-    Object.keys(options.redirectProtection.exceptions).some((domain) => hostname.endsWith(domain))
+    Object.keys(options.redirectProtection.exceptions).some((domain) =>
+      matchesDomain(hostname, domain),
+    )
   ) {
     return undefined;
   }

@@ -19,6 +19,7 @@ import { getMetadata, getUnidentifiedTracker } from '/utils/trackerdb.js';
 import Request from '/utils/request.js';
 import { isWebkit } from '/utils/browser-info.js';
 import { getMatchedRequestUrls } from '/utils/dnr.js';
+import { matchesDomain } from '/utils/domains.js';
 import debounce from '/utils/debounce.js';
 
 import { recordSerpVisit } from './telemetry/index.js';
@@ -45,7 +46,7 @@ async function updateRequests(tabId, requests) {
       request.timestamp >= stats.createdAt &&
       // Filter out requests that are not related to the current page,
       // as a fallback, we assume that the request is from the origin URL
-      (!request.sourceHostname || request.sourceHostname.endsWith(stats.hostname)),
+      (!request.sourceHostname || matchesDomain(request.sourceHostname, stats.hostname)),
   );
 
   // Requests blocked by the DNR rules since the last update (only Safari returns their details).

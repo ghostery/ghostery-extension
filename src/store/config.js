@@ -11,6 +11,7 @@
 
 import { store } from 'hybrids';
 
+import { findParentDomain } from '/utils/domains.js';
 import { safeForStorage } from '/utils/storage.js';
 
 const Config = {
@@ -41,7 +42,7 @@ const Config = {
       }
 
       if (!actions.has(action)) {
-        const domain = Object.keys(domains).find((d) => hostname.endsWith(d));
+        const domain = findParentDomain(domains, hostname);
         const value = !!domain && domains[domain].actions.includes(action);
 
         actions.set(action, value);
@@ -56,7 +57,7 @@ const Config = {
     return (hostname, action) => {
       if (!enabled || !hostname) return;
 
-      const domain = Object.keys(domains).find((d) => hostname.endsWith(d));
+      const domain = findParentDomain(domains, hostname);
       if (!domain) return false;
 
       return !!domains[domain].dismiss[action];
@@ -95,7 +96,7 @@ export default Config;
 
 export async function dismissAction(domain, action) {
   const config = await store.resolve(Config);
-  const id = Object.keys(config.domains).find((d) => domain.endsWith(d));
+  const id = findParentDomain(config.domains, domain);
   if (!id) return;
 
   await store.set(Config, {
