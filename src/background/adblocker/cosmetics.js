@@ -413,7 +413,9 @@ if (__FIREFOX__ || USER_SCRIPTS) {
       Object.keys(options.paused).some((id) => !lastOptions.paused[id]) ||
       Object.keys(lastOptions.zapped).some((id) => !options.zapped[id])
     ) {
-      contentScripts.unregisterAll(options);
+      // Paused keys are not registered hostnames (`<all_urls>` globally, parent domains per site),
+      // so drop every registration and let the next navigation re-register what is still allowed.
+      contentScripts.unregisterAll();
     }
   });
 
