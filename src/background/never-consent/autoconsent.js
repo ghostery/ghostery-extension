@@ -19,6 +19,7 @@ import Options, { getPausedDetails } from '/store/options.js';
 import Config from '/store/config.js';
 import Resources from '/store/resources.js';
 import FilteringDebug from '/store/filtering-debug.js';
+import TabStats from '/store/tab-stats.js';
 import { parseWithCache } from '/utils/request.js';
 
 // Maps the user's automatic action to autoconsent's heuristic level
@@ -47,6 +48,13 @@ async function initialize(msg, sender) {
       config.hasAction(hostname, ACTION_DISABLE_AUTOCONSENT)
     ) {
       return;
+    }
+
+    // Checking the tab hostname to cover iframes of a paused site,
+    // like consent popups served from a third-party domain
+    if (frameId !== 0) {
+      const { hostname: tabHostname } = await store.resolve(TabStats, tab.id);
+      if (tabHostname && getPausedDetails(options, tabHostname)) return;
     }
 
     const compact = filterCompactRules(compactRules, {
