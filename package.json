@@ -1,7 +1,7 @@
 {
   "name": "ghostery-extension",
   "private": true,
-  "version": "10.6.17",
+  "version": "10.6.18",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
@@ -69,8 +69,8 @@
     "yauzl": "3.4.0"
   },
   "dataDependencies": {
-    "redirect-resources": "2e1e581e68a800b210361627dcda883e5c17d120ff80419ae04a9514fb8f372e",
-    "wtm-bloomfilter": "2026-12-07",
+    "redirect-resources": "56d2d6659b95d76883981e122acfc3cf9c767cefecbbf7613186e09fb4448c71",
+    "wtm-bloomfilter": "2026-12-14",
     "wtm-stats": "06d98e5b3af9e36ca1508a847620759155f83dfa"
   },
   "engineStrict": true,
