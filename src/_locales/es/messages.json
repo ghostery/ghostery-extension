@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "No se pudieron borrar los datos de navegación."
   },
+  "failed_to_send_the_report_": {
+    "message": "No se pudo enviar el informe."
+  },
   "failed_to_update_filter_rules": {
     "message": "Error al actualizar las reglas de filtro"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "Informar de un problema"
   },
+  "report_this_page_to_ghostery": {
+    "message": "Informar de esta página a Ghostery"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "solicitar metadatos de posibles rastreadores web"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "Términos y condiciones"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "¡Gracias! Informe enviado. Lo estamos revisando."
   },
   "thank_you_for_your_report_": {
     "message": "¡Gracias por tu informe!"

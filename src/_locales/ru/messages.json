@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "Не удалось удалить данные просмотра."
   },
+  "failed_to_send_the_report_": {
+    "message": "Не удалось отправить отчет."
+  },
   "failed_to_update_filter_rules": {
     "message": "Не удалось обновить правила фильтрации"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "Сообщить о проблеме"
   },
+  "report_this_page_to_ghostery": {
+    "message": "Сообщить Ghostery об этой странице"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "запросить метаданные потенциальных веб-трекеров"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "Условия и положения"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "Спасибо! Отчет отправлен. Мы уже разбираемся."
   },
   "thank_you_for_your_report_": {
     "message": "Благодарим за ваш отчет!"

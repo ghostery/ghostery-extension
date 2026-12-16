@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "無法清除瀏覽資料。"
   },
+  "failed_to_send_the_report_": {
+    "message": "無法傳送報告。"
+  },
   "failed_to_update_filter_rules": {
     "message": "篩選規則更新失敗"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "回報問題"
   },
+  "report_this_page_to_ghostery": {
+    "message": "向 Ghostery 回報此頁面"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "請求潛在網路追蹤器的元數據"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "條款及條件"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "謝謝！報告已送出。我們正在調查。"
   },
   "thank_you_for_your_report_": {
     "message": "感謝您的報告！"

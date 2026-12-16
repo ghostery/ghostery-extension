@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "閲覧データの消去に失敗しました。"
   },
+  "failed_to_send_the_report_": {
+    "message": "報告の送信に失敗しました。"
+  },
   "failed_to_update_filter_rules": {
     "message": "フィルタールールの更新に失敗しました"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "問題を報告する"
   },
+  "report_this_page_to_ghostery": {
+    "message": "このページをGhosteryに報告する"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "潜在的なウェブトラッカーのメタデータを要求する"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "利用規約"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "ご報告ありがとうございます！確認いたします。"
   },
   "thank_you_for_your_report_": {
     "message": "ご報告ありがとうございます！"

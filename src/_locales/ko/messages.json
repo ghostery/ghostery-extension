@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "검색 데이터 삭제에 실패했습니다."
   },
+  "failed_to_send_the_report_": {
+    "message": "보고 전송에 실패했습니다."
+  },
   "failed_to_update_filter_rules": {
     "message": "필터 규칙 업데이트 실패"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "문제 보고하기"
   },
+  "report_this_page_to_ghostery": {
+    "message": "이 페이지를 Ghostery에 보고하기"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "잠재적인 웹 추적기의 메타데이터 요청"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "이용약관"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "감사합니다! 보고가 전송되었습니다. 확인 중입니다."
   },
   "thank_you_for_your_report_": {
     "message": "보고해 주셔서 감사합니다!"

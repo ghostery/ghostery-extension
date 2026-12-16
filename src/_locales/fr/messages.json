@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "Échec de l'effacement des données de navigation"
   },
+  "failed_to_send_the_report_": {
+    "message": "Échec de l'envoi du signalement."
+  },
   "failed_to_update_filter_rules": {
     "message": "Échec de la mise à jour des règles de filtrage"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "Signaler un problème"
   },
+  "report_this_page_to_ghostery": {
+    "message": "Signaler cette page à Ghostery"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "demander les métadonnées des traqueurs web potentiels"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "Conditions générales d'utilisation"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "Merci ! Signalement envoyé. Nous l'examinons."
   },
   "thank_you_for_your_report_": {
     "message": "Merci pour votre signalement !"
