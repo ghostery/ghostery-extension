@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "未能清除浏览数据。"
   },
+  "failed_to_send_the_report_": {
+    "message": "未能发送报告。"
+  },
   "failed_to_update_filter_rules": {
     "message": "未能更新过滤规则"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "报告问题"
   },
+  "report_this_page_to_ghostery": {
+    "message": "向 Ghostery 报告此页面"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "请求潜在网络跟踪器的元数据"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "条款和条件"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "谢谢！报告已发送。我们正在调查。"
   },
   "thank_you_for_your_report_": {
     "message": "感谢您的报告！"

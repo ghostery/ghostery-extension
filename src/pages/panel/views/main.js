@@ -279,13 +279,6 @@ export default {
                       </button>
                     </panel-actions-button>
                     <panel-actions-button>
-                      <a href="${router.url(ReportCategory)}">
-                        <panel-actions-icon name="report"></panel-actions-icon>
-                        Report an issue
-                        <ui-icon name="chevron-right" color="tertiary" layout="size:2"></ui-icon>
-                      </a>
-                    </panel-actions-button>
-                    <panel-actions-button>
                       <a
                         href="${router.url(ClearBrowsingData)}"
                         data-qa="button:clear-browsing-data"
@@ -349,26 +342,7 @@ export default {
                 revokeAt="${globalPause?.revokeAt || paused?.revokeAt}"
                 data-qa="component:pause"
               >
-                ${
-                  !!paused?.revokeAt &&
-                  !paused.assist &&
-                  html`
-                    <div layout="row center">
-                      <ui-action>
-                        <a
-                          href="${router.url(ReportCategory)}"
-                          layout="row center gap padding:0.5:1:1 margin:top:-1"
-                        >
-                          <ui-text type="body-s">Something wrong?</ui-text>
-                          <ui-text type="label-s" layout="row inline items:center gap:0.5">
-                            Report an issue
-                            <ui-icon name="chevron-right" layout="size:1.5"></ui-icon>
-                          </ui-text>
-                        </a>
-                      </ui-action>
-                    </div>
-                  `
-                }
+                ${!paused?.assist && html`<panel-report-page></panel-report-page>`}
                 ${
                   !!paused?.assist &&
                   html`
@@ -398,7 +372,7 @@ export default {
             !globalPause &&
             html`
               <panel-zap
-                onclick="${toggleZapped}"
+                onaction="${toggleZapped}"
                 zapped="${!paused}"
                 data-qa="button:zap:${paused ? 'enable' : 'disable'}"
               >
@@ -415,6 +389,7 @@ export default {
                       `
                     : msg`Show ads`
                 }
+                ${!paused && html`<panel-report-page slot="footer"></panel-report-page>`}
               </panel-zap>
             `
           }

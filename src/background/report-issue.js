@@ -147,6 +147,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           );
         }
 
+        // In debug mode, skip sending the report
+        if (__DEBUG__) {
+          console.info('[report-issue] Debug mode: skipping sending the report');
+          sendResponse();
+
+          return;
+        }
+
         await fetch(SUPPORT_PAGE_URL, {
           method: 'POST',
           body: formData,

@@ -481,6 +481,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "Không thể xóa dữ liệu duyệt web."
   },
+  "failed_to_send_the_report_": {
+    "message": "Không thể gửi báo cáo."
+  },
   "failed_to_update_filter_rules": {
     "message": "Không thể cập nhật quy tắc lọc"
   },
@@ -951,6 +954,9 @@
   "report_an_issue": {
     "message": "Báo cáo sự cố"
   },
+  "report_this_page_to_ghostery": {
+    "message": "Báo cáo trang này cho Ghostery"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "request metadata of potential web trackers"
   },
@@ -1115,6 +1121,9 @@
   },
   "terms___conditions": {
     "message": "Điều khoản và điều kiện"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "Cảm ơn bạn! Đã gửi báo cáo. Chúng tôi đang xem xét."
   },
   "thank_you_for_your_report_": {
     "message": "Cảm ơn bạn đã gửi báo cáo!"

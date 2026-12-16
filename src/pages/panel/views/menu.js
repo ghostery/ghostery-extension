@@ -12,17 +12,13 @@
 import { html, router, store } from 'hybrids';
 
 import Options from '/store/options.js';
-import TabStats from '/store/tab-stats.js';
 
 import { openHref } from '/utils/tabs.js';
 import { BECOME_A_CONTRIBUTOR_PAGE_URL } from '/utils/urls.js';
 
-import ReportCategory from './report-category.js';
-
 export default {
   options: store(Options),
-  stats: store(TabStats),
-  render: ({ options, stats }) => html`
+  render: ({ options }) => html`
     <template layout="grid grow">
       <ui-header>
         <ui-text type="label-m">Menu</ui-text>
@@ -88,16 +84,6 @@ export default {
               <ui-text type="label-s" color="secondary" uppercase layout="padding:1:1:0 margin:0:1">
                 Support
               </ui-text>
-
-              ${
-                store.ready(stats) &&
-                stats.hostname &&
-                html`
-                  <panel-menu-item href="${router.url(ReportCategory)}" icon="report" internal>
-                    Report an issue
-                  </panel-menu-item>
-                `
-              }
 
               <panel-menu-item
                 href="https://www.ghostery.com/submit-a-tracker?utm_source=gbe&utm_campaign=menu-submittracker"

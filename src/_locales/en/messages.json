@@ -514,6 +514,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "Failed to clear browsing data."
   },
+  "failed_to_send_the_report_": {
+    "message": "Failed to send the report."
+  },
   "failed_to_update_filter_rules": {
     "message": "Failed to update filter rules"
   },
@@ -1017,6 +1020,9 @@
   "report_an_issue": {
     "message": "Report an issue"
   },
+  "report_this_page_to_ghostery": {
+    "message": "Report this page to Ghostery"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "request metadata of potential web trackers"
   },
@@ -1201,6 +1207,9 @@
   },
   "terms___conditions": {
     "message": "Terms & Conditions"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "Thank you! Report sent. We're looking into it."
   },
   "thank_you_for_your_report_": {
     "message": "Thank you for your report!"

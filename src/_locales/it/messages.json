@@ -526,6 +526,9 @@
   "failed_to_clear_browsing_data_": {
     "message": "Impossibile cancellare i dati di navigazione."
   },
+  "failed_to_send_the_report_": {
+    "message": "Impossibile inviare la segnalazione."
+  },
   "failed_to_update_filter_rules": {
     "message": "Impossibile aggiornare le regole di filtro"
   },
@@ -1032,6 +1035,9 @@
   "report_an_issue": {
     "message": "Segnala un problema"
   },
+  "report_this_page_to_ghostery": {
+    "message": "Segnala questa pagina a Ghostery"
+  },
   "request_metadata_of_potential_web_trackers": {
     "message": "richiedere i metadati dei potenziali tracker web"
   },
@@ -1226,6 +1232,9 @@
   },
   "terms___conditions": {
     "message": "Termini e Condizioni"
+  },
+  "thank_you__report_sent__we_re_looking_into_it_": {
+    "message": "Grazie! Segnalazione inviata. La stiamo esaminando."
   },
   "thank_you_for_your_report_": {
     "message": "Grazie per la tua segnalazione!"
