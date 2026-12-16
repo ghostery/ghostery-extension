@@ -11,7 +11,9 @@
 
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { store } from 'hybrids';
 
+import Config, { dismissAction } from '../../src/store/config.js';
 import { filter, compareVersions } from '../../src/utils/config.js';
 
 describe('Remote config', () => {
@@ -165,6 +167,50 @@ describe('Remote config', () => {
         filter({ filter: { minVersion: '2.0.0', maxVersion: '3.0.0', platform: ['firefox'] } }),
         false,
       );
+    });
+  });
+
+  describe('domain lookups', () => {
+    const config = {
+      enabled: true,
+      domains: {
+        'example.com': { actions: ['pause-assistant'], dismiss: { 'pause-assistant': true } },
+      },
+    };
+
+    it('should match the domain and its subdomains', () => {
+      for (const hostname of ['example.com', 'www.example.com']) {
+        assert.equal(Config.hasAction(config)(hostname, 'pause-assistant'), true);
+        assert.equal(Config.isDismissed(config)(hostname, 'pause-assistant'), true);
+      }
+    });
+
+    it('should not match other domains ending with the same text', () => {
+      assert.equal(Config.hasAction(config)('notexample.com', 'pause-assistant'), false);
+      assert.equal(Config.isDismissed(config)('notexample.com', 'pause-assistant'), false);
+    });
+
+    it('should dismiss an action of the matching domain only', async () => {
+      let stored;
+      global.chrome.storage.local = {
+        get: async () => ({
+          config: { domains: { 'example.com': { actions: ['pause-assistant'] } } },
+        }),
+        set: async ({ config }) => {
+          stored = config;
+        },
+      };
+
+      try {
+        await dismissAction('notexample.com', 'pause-assistant');
+        assert.equal(stored, undefined);
+
+        await dismissAction('www.example.com', 'pause-assistant');
+        assert.equal(stored.domains['example.com'].dismiss['pause-assistant'], true);
+      } finally {
+        delete global.chrome.storage.local;
+        store.clear(Config);
+      }
     });
   });
 });

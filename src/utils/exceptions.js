@@ -11,13 +11,15 @@
 
 import { store, msg } from 'hybrids';
 
+import { matchesDomain } from '/utils/domains.js';
+
 export function getStatus(options, trackerId, domain = '') {
   const exception = options.exceptions[trackerId];
 
   if (!exception) return { trusted: false, global: true };
 
   if (exception.global) return { trusted: true, global: true };
-  if (exception.domains.find((d) => domain.endsWith(d))) {
+  if (exception.domains.find((d) => matchesDomain(domain, d))) {
     return { trusted: true };
   }
 
@@ -59,7 +61,7 @@ export function toggleDomain(options, trackerId, domain, force = false) {
   if (exception) {
     const targetDomain = exception.domains.includes(domain)
       ? domain
-      : exception.domains.find((d) => domain.endsWith(d));
+      : exception.domains.find((d) => matchesDomain(domain, d));
 
     domains = targetDomain
       ? exception.domains.filter((d) => d !== targetDomain || force)

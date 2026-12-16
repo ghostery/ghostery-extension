@@ -16,6 +16,7 @@ import Config from '/store/config.js';
 import ManagedConfig from '/store/managed-config.js';
 import Options, { MODE_DEFAULT } from '/store/options.js';
 
+import { findParentDomain } from '/utils/domains.js';
 import * as OptionsObserver from '/utils/options-observer.js';
 import { parseWithCache } from '/utils/request.js';
 
@@ -114,7 +115,7 @@ chrome.webNavigation.onCompleted.addListener(async (details) => {
       });
     } else {
       const options = await store.resolve(Options);
-      const domain = Object.keys(options.paused).find((d) => hostname.endsWith(d));
+      const domain = findParentDomain(options.paused, hostname);
 
       if (!hasAction && options.paused[domain]?.assist) {
         // The page is loaded, show the pause resume notification

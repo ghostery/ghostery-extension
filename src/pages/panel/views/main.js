@@ -14,7 +14,7 @@ import { FLAG_WHATS_NEW } from '@ghostery/config';
 
 import { lang, numberFormatter } from '/ui/labels.js';
 
-import { findParentDomain } from '/utils/domains.js';
+import { findParentDomain, matchesDomain } from '/utils/domains.js';
 import { getCurrentTab, openHref } from '/utils/tabs.js';
 import { ZAP_AUTORELOAD_DISABLED_HOSTNAMES } from '/utils/urls.js';
 
@@ -124,7 +124,7 @@ async function toggleZapped(host, event) {
     zapped: { [zappedHostname]: paused ? true : null },
   });
 
-  if (!ZAP_AUTORELOAD_DISABLED_HOSTNAMES.find((h) => zappedHostname.endsWith(h))) {
+  if (!ZAP_AUTORELOAD_DISABLED_HOSTNAMES.find((h) => matchesDomain(zappedHostname, h))) {
     await reloadTab(host, event);
   }
 }

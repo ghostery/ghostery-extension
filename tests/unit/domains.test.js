@@ -11,7 +11,7 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { findParentDomain } from '../../src/utils/domains.js';
+import { findParentDomain, matchesDomain } from '../../src/utils/domains.js';
 
 function forPausedHostnames(...hostnames) {
   return Object.fromEntries(
@@ -69,5 +69,28 @@ describe('findParentDomain', () => {
     assert.equal(findParentDomain(record, 'b.test'), 'b.test');
     assert.equal(findParentDomain(record, 'test'), null);
     assert.equal(findParentDomain(record, ''), null);
+  });
+});
+
+describe('matchesDomain', () => {
+  it('should match the same domain', () => {
+    assert.equal(matchesDomain('foo.test', 'foo.test'), true);
+  });
+
+  it('should match a subdomain', () => {
+    assert.equal(matchesDomain('www.foo.test', 'foo.test'), true);
+    assert.equal(matchesDomain('deeper.sub.foo.test', 'foo.test'), true);
+  });
+
+  it('should not match against a smaller included string', () => {
+    assert.equal(matchesDomain('foobar.test', 'bar.test'), false);
+  });
+
+  it('should not match a parent domain', () => {
+    assert.equal(matchesDomain('foo.test', 'www.foo.test'), false);
+  });
+
+  it('should not match an empty hostname', () => {
+    assert.equal(matchesDomain('', 'foo.test'), false);
   });
 });
