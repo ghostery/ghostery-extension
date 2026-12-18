@@ -59,6 +59,7 @@ export async function logRequests(requests) {
   }
 }
 
+let stopLogging = null;
 chrome.runtime.onConnect.addListener(async (port) => {
   if (port.name === 'logger') {
     if (ports.size === 0) {
@@ -117,16 +118,18 @@ chrome.runtime.onConnect.addListener(async (port) => {
         engine.on('filter-matched', logFilterMatched);
       });
 
-      port.onDisconnect.addListener(() => {
-        ports.delete(port);
-        console.log('[logger] Disconnected logger with id', port.sender.tab.id);
-
-        if (ports.size === 0) {
-          unsubscribeSaveListener();
-          engine.unsubscribe('filter-matched', logFilterMatched);
-        }
-      });
+      stopLogging = () => {
+        unsubscribeSaveListener();
+        engine.unsubscribe('filter-matched', logFilterMatched);
+      };
     }
+
+    port.onDisconnect.addListener(() => {
+      ports.delete(port);
+      console.log('[logger] Disconnected logger with id', port.sender.tab.id);
+
+      if (ports.size === 0) stopLogging();
+    });
 
     ports.add(port);
     console.log('[logger] Connected logger with id', port.sender.tab.id);
