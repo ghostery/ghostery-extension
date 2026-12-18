@@ -257,6 +257,20 @@ export async function expectAdsBlocked(context = browser) {
   await expect(dataAd).not.toBeDisplayed();
 }
 
+// Checks both GPC signals on the current page: the `Sec-GPC` request header,
+// echoed back by the test server, and `navigator.globalPrivacyControl`
+export async function expectGPC(enabled) {
+  const { header, value } = await browser.execute(async () => {
+    const response = await fetch('/headers', { cache: 'no-store' });
+    const headers = await response.json();
+
+    return { header: headers['sec-gpc'] ?? null, value: !!navigator.globalPrivacyControl };
+  });
+
+  expect(header).toBe(enabled ? '1' : null);
+  expect(value).toBe(enabled);
+}
+
 // The save button shows "..." until the background responds, and stays disabled
 // for a while after that only to display the result, so it is not waited for
 export async function saveCustomFilters() {

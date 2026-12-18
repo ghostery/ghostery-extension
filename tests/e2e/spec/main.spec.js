@@ -17,6 +17,7 @@ import {
   setAdditionalFiltersToggle,
   waitForIdleBackgroundTasks,
   expectAdsBlocked,
+  expectGPC,
   getFrame,
   openExternalURL,
   ADBLOCKING_GLOBAL_SELECTOR,
@@ -101,6 +102,23 @@ describe('Main Features', function () {
       expect(await browser.execute(() => !!navigator.globalPrivacyControl)).toBe(false);
 
       await setPrivacyToggle('never-consent', true);
+    });
+
+    it('does not send the GPC signal to a paused website', async function () {
+      await browser.url(PAGE_URL);
+      await browser.url('ghostery:panel');
+      await getExtensionElement('button:pause').click();
+      await waitForIdleBackgroundTasks();
+
+      await browser.url(PAGE_URL);
+      await expectGPC(false);
+
+      await browser.url('ghostery:panel');
+      await getExtensionElement('button:resume').click();
+      await waitForIdleBackgroundTasks();
+
+      await browser.url(PAGE_URL);
+      await expectGPC(true);
     });
   });
 
