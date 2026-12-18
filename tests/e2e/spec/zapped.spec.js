@@ -16,6 +16,7 @@ import {
   getExtensionElement,
   waitForIdleBackgroundTasks,
   expectAdsBlocked,
+  expectGPC,
   getFrame,
   ADBLOCKING_GLOBAL_SELECTOR,
   ADBLOCKING_URL_SELECTOR,
@@ -75,6 +76,21 @@ describe('ZAP Mode', function () {
       await expect(getExtensionElement(`icon:tracker:${trackerId}:blocked`)).not.toBeDisplayed();
       await expect(getExtensionElement(`icon:tracker:${trackerId}:modified`)).not.toBeDisplayed();
     }
+  });
+
+  it('does not send the GPC signal when not enabled', async function () {
+    await browser.url(PAGE_URL);
+    await expectGPC(false);
+  });
+
+  describe('send the GPC signal when enabled in the panel', function () {
+    before(() => toggleZapInPanel('enable'));
+    after(() => toggleZapInPanel('disable'));
+
+    it('sends the GPC signal to the page', async function () {
+      await browser.url(PAGE_URL);
+      await expectGPC(true);
+    });
   });
 
   describe('block trackers and ads when enabled in the panel', function () {
