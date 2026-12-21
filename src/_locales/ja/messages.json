@@ -786,6 +786,9 @@
   "manually_adjusted": {
     "message": "手動で調整済み"
   },
+  "matches_the_ghostery_icon_in_the_browser_toolbar_to_your_system_accent_color_": {
+    "message": "ブラウザのツールバーのGhosteryアイコンをシステムのアクセントカラーに合わせます。"
+  },
   "maybe_later": {
     "message": "後で"
   },
@@ -801,6 +804,9 @@
   },
   "modify_the_recommended_blocking_settings_for_every_website_": {
     "message": "それぞれのウェブサイトについて推奨されるブロック設定を変更します。"
+  },
+  "monochrome_icon": {
+    "message": "モノクロアイコン"
   },
   "monthly": {
     "message": "毎月"

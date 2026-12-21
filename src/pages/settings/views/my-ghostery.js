@@ -17,6 +17,7 @@ import modeZapScreenshotUrl from '/ui/assets/lottie-mode-zap.json?url';
 import ManagedConfig from '/store/managed-config.js';
 import Options, { MODE_DEFAULT, MODE_ZAP } from '/store/options.js';
 
+import { isMonochromeIconSupported } from '/utils/action.js';
 import { isOpera, isWebkit } from '/utils/browser-info.js';
 
 import * as backup from '../utils/backup.js';
@@ -211,7 +212,8 @@ export default {
                   </settings-toggle>
                 `
               }
-
+            </div>
+            <div layout="column gap">
               <settings-option icon="websites">
                 Theme
                 <span slot="description">Changes application color theme.</span>
@@ -223,6 +225,21 @@ export default {
                   </select>
                 </ui-input>
               </settings-option>
+              ${
+                isMonochromeIconSupported() &&
+                html`
+                  <settings-toggle
+                    icon="ghosty-m"
+                    value="${options.monochromeIcon}"
+                    onchange="${html.set(options, 'monochromeIcon')}"
+                  >
+                    Monochrome Icon
+                    <span slot="description">
+                      Matches the Ghostery icon in the browser toolbar to your system accent color.
+                    </span>
+                  </settings-toggle>
+                `
+              }
             </div>
           </div>
         </section>

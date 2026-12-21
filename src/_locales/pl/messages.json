@@ -786,6 +786,9 @@
   "manually_adjusted": {
     "message": "Dostosowano ręcznie"
   },
+  "matches_the_ghostery_icon_in_the_browser_toolbar_to_your_system_accent_color_": {
+    "message": "Dopasowuje ikonę Ghostery w pasku narzędzi przeglądarki do koloru akcentu systemu."
+  },
   "maybe_later": {
     "message": "Może później"
   },
@@ -801,6 +804,9 @@
   },
   "modify_the_recommended_blocking_settings_for_every_website_": {
     "message": "Zmodyfikuj zalecane ustawienia blokowania dla każdej strony internetowej."
+  },
+  "monochrome_icon": {
+    "message": "Ikona monochromatyczna"
   },
   "monthly": {
     "message": "Miesięcznie"

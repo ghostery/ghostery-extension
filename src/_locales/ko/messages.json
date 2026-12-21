@@ -786,6 +786,9 @@
   "manually_adjusted": {
     "message": "수동으로 조정됨"
   },
+  "matches_the_ghostery_icon_in_the_browser_toolbar_to_your_system_accent_color_": {
+    "message": "브라우저 툴바의 Ghostery 아이콘을 시스템 강조 색상에 맞춥니다."
+  },
   "maybe_later": {
     "message": "나중에"
   },
@@ -801,6 +804,9 @@
   },
   "modify_the_recommended_blocking_settings_for_every_website_": {
     "message": "모든 웹 사이트에 적용된 권장 설정 변경"
+  },
+  "monochrome_icon": {
+    "message": "단색 아이콘"
   },
   "monthly": {
     "message": "매월"
