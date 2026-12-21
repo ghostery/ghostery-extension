@@ -88,14 +88,16 @@ if (__FIREFOX__) {
 
       if (isMatchableRequest(details, request)) {
         const engine = engines.get(engines.MAIN_ENGINE);
-        const { redirect, match, filter } = engine.match(request);
+        const { redirect, match, filter, rewrite } = engine.match(request);
 
         const disabledFilters = store.get(DisabledFilters);
         const filterDisabled =
           filter && store.ready(disabledFilters) && disabledFilters.ids[filter.getId()];
 
         if (!filterDisabled) {
-          if (details.type === 'main_frame') {
+          if (rewrite !== undefined) {
+            result = { redirectUrl: rewrite.url };
+          } else if (details.type === 'main_frame') {
             // Skip type-less filters whose mask is FROM_ANY: Chrome MV3 DNR's
             // safety default excludes main_frame for filters without an
             // explicit resource type, and we mirror that here.

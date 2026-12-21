@@ -154,6 +154,13 @@ describe('Custom Filters', function () {
     }
   });
 
+  it('supports $removeparam network filter', async function () {
+    await setCustomFilters([`||${PAGE_DOMAIN}^$removeparam=utm_source`]);
+
+    await browser.url(`${PAGE_URL}?utm_source=test&keep=1`);
+    await expect(browser).toHaveUrl(`${PAGE_URL}?keep=1`);
+  });
+
   // Scope for Firefox webRequest API tests
   if (browser.isFirefox) {
     it('supports $replace network filter', async function () {
