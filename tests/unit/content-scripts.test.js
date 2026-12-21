@@ -9,7 +9,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0
  */
 
-import { afterEach, describe, it } from 'node:test';
+import { afterEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate } from 'node:timers/promises';
 
@@ -27,10 +27,10 @@ afterEach(() => {
 });
 
 async function importContentScripts() {
-  const { contentScripts } = await import(
+  const { contentScriptsRegistry } = await import(
     `../../src/background/adblocker/content-scripts.js?test=${importCounter++}`
   );
-  return contentScripts;
+  return contentScriptsRegistry;
 }
 
 // Pauses `example.com` and its subdomains
@@ -64,39 +64,51 @@ describe('content scripts registry', () => {
         },
       };
 
-      return { contentScripts: await importContentScripts(), scripts };
+      return { contentScriptsRegistry: await importContentScripts(), scripts };
     }
 
+    it('registers a hostname only once', async () => {
+      const { contentScriptsRegistry } = await setup();
+      const register = mock.method(chrome.userScripts, 'register');
+
+      await Promise.all([
+        contentScriptsRegistry.register('www.example.com', { MAIN: 'code', ISOLATED: '' }),
+        contentScriptsRegistry.register('www.example.com', { MAIN: 'code', ISOLATED: '' }),
+      ]);
+
+      assert.equal(register.mock.callCount(), 1);
+    });
+
     it('drops all own registrations without options', async () => {
-      const { contentScripts, scripts } = await setup([
+      const { contentScriptsRegistry, scripts } = await setup([
         'ghostery-scriptlet:MAIN:www.example.com',
         'other:www.example.com',
       ]);
-      await contentScripts.register('other.com', { MAIN: 'code', ISOLATED: 'code' });
+      await contentScriptsRegistry.register('other.com', { MAIN: 'code', ISOLATED: 'code' });
 
-      contentScripts.unregisterAll();
+      contentScriptsRegistry.unregisterAll();
       await setImmediate();
 
-      assert.equal(contentScripts.isRegistered('other.com'), false);
+      assert.equal(contentScriptsRegistry.isRegistered('other.com'), false);
       assert.deepEqual([...scripts], ['other:www.example.com']);
     });
 
     it('drops registrations of hostnames paused by the options', async () => {
-      const { contentScripts, scripts } = await setup([
+      const { contentScriptsRegistry, scripts } = await setup([
         'ghostery-scriptlet:MAIN:example.com',
         'ghostery-scriptlet:MAIN:www.example.com',
         'ghostery-scriptlet:ISOLATED:www.example.com',
         'ghostery-scriptlet:MAIN:notexample.com',
         'other:www.example.com',
       ]);
-      await contentScripts.register('sub.example.com', { MAIN: 'code', ISOLATED: '' });
-      await contentScripts.register('other.com', { MAIN: 'code', ISOLATED: '' });
+      await contentScriptsRegistry.register('sub.example.com', { MAIN: 'code', ISOLATED: '' });
+      await contentScriptsRegistry.register('other.com', { MAIN: 'code', ISOLATED: '' });
 
-      contentScripts.unregisterAll(PAUSED_EXAMPLE_COM);
+      contentScriptsRegistry.unregisterAll(PAUSED_EXAMPLE_COM);
       await setImmediate();
 
-      assert.equal(contentScripts.isRegistered('sub.example.com'), false);
-      assert.equal(contentScripts.isRegistered('other.com'), true);
+      assert.equal(contentScriptsRegistry.isRegistered('sub.example.com'), false);
+      assert.equal(contentScriptsRegistry.isRegistered('other.com'), true);
       assert.deepEqual([...scripts].sort(), [
         'ghostery-scriptlet:MAIN:notexample.com',
         'ghostery-scriptlet:MAIN:other.com',
@@ -105,12 +117,12 @@ describe('content scripts registry', () => {
     });
 
     it('drops registrations of hostnames not zapped in zap mode', async () => {
-      const { contentScripts, scripts } = await setup([
+      const { contentScriptsRegistry, scripts } = await setup([
         'ghostery-scriptlet:MAIN:www.example.com',
         'ghostery-scriptlet:MAIN:other.com',
       ]);
 
-      contentScripts.unregisterAll({
+      contentScriptsRegistry.unregisterAll({
         mode: MODE_ZAP,
         paused: {},
         zapped: { 'example.com': true },
@@ -121,24 +133,37 @@ describe('content scripts registry', () => {
     });
 
     it('keeps a hostname registered again while the registrations are read', async () => {
-      const { contentScripts, scripts } = await setup();
-      await contentScripts.register('www.example.com', { MAIN: 'code', ISOLATED: '' });
+      const { contentScriptsRegistry, scripts } = await setup();
+      await contentScriptsRegistry.register('www.example.com', { MAIN: 'code', ISOLATED: '' });
 
       const { promise, resolve } = Promise.withResolvers();
       const { getScripts } = chrome.userScripts;
       chrome.userScripts.getScripts = () => promise.then(getScripts);
 
-      contentScripts.unregisterAll(PAUSED_EXAMPLE_COM);
-      assert.equal(contentScripts.isRegistered('www.example.com'), false);
+      contentScriptsRegistry.unregisterAll(PAUSED_EXAMPLE_COM);
+      assert.equal(contentScriptsRegistry.isRegistered('www.example.com'), false);
 
       // The next navigation after the site is resumed
-      await contentScripts.register('www.example.com', { MAIN: 'code', ISOLATED: '' });
+      await contentScriptsRegistry.register('www.example.com', { MAIN: 'code', ISOLATED: '' });
 
       resolve();
       await setImmediate();
 
-      assert.equal(contentScripts.isRegistered('www.example.com'), true);
+      assert.equal(contentScriptsRegistry.isRegistered('www.example.com'), true);
       assert.deepEqual([...scripts], ['ghostery-scriptlet:MAIN:www.example.com']);
+    });
+
+    // Callers use `contentScriptsRegistry?.`, which needs null (not false) without the registry
+    it('is null when user scripts are not allowed', async () => {
+      globalThis.chrome = {
+        userScripts: {
+          getScripts: () => {
+            throw new Error('The userScripts API is not available');
+          },
+        },
+      };
+
+      assert.equal(await importContentScripts(), null);
     });
   });
 
@@ -160,18 +185,30 @@ describe('content scripts registry', () => {
         },
       };
 
-      return { contentScripts: await importContentScripts(), scripts };
+      return { contentScriptsRegistry: await importContentScripts(), scripts };
     }
 
+    it('registers a hostname only once', async () => {
+      const { contentScriptsRegistry } = await setup();
+      const register = mock.method(browser.contentScripts, 'register');
+
+      await Promise.all([
+        contentScriptsRegistry.register('www.example.com', { MAIN: 'code', ISOLATED: '' }),
+        contentScriptsRegistry.register('www.example.com', { MAIN: 'code', ISOLATED: '' }),
+      ]);
+
+      assert.equal(register.mock.callCount(), 1);
+    });
+
     it('drops registrations of hostnames paused by the options', async () => {
-      const { contentScripts, scripts } = await setup();
-      await contentScripts.register('www.example.com', { MAIN: 'code', ISOLATED: 'code' });
-      await contentScripts.register('other.com', { MAIN: 'code', ISOLATED: '' });
+      const { contentScriptsRegistry, scripts } = await setup();
+      await contentScriptsRegistry.register('www.example.com', { MAIN: 'code', ISOLATED: 'code' });
+      await contentScriptsRegistry.register('other.com', { MAIN: 'code', ISOLATED: '' });
 
-      contentScripts.unregisterAll(PAUSED_EXAMPLE_COM);
+      contentScriptsRegistry.unregisterAll(PAUSED_EXAMPLE_COM);
 
-      assert.equal(contentScripts.isRegistered('www.example.com'), false);
-      assert.equal(contentScripts.isRegistered('other.com'), true);
+      assert.equal(contentScriptsRegistry.isRegistered('www.example.com'), false);
+      assert.equal(contentScriptsRegistry.isRegistered('other.com'), true);
       assert.deepEqual(
         [...scripts].map(({ matches }) => matches[0]),
         ['https://other.com/*'],
