@@ -17,6 +17,7 @@ import {
   clearCustomFilters,
   setUserScriptsAllowed,
   setPrivacyToggle,
+  sendMessage,
   isUserScriptsPathActive,
   getUserScriptsRegistrations,
   reloadUntilActive,
@@ -226,6 +227,37 @@ describe('Scriptlet injection idempotency', function () {
         await reloadUntilActive(
           async () => (await readMarker('rpnt-b')) === 'bbb+',
           'the scriptlet did not resume after unpausing',
+        );
+      });
+
+      it('stops injecting scriptlets on the first load after a parent domain is paused', async function () {
+        await browser.url(PAGE_URL);
+        await browser.url('ghostery:panel');
+
+        // The pause assistant pauses the domains of the config as they are,
+        // so `localhost` is paused, while the registration is for its subdomain
+        await sendMessage({
+          action: 'e2e:setConfigDomains',
+          domains: { localhost: { actions: ['pause-assistant'] } },
+        });
+
+        try {
+          await waitForIdleBackgroundTasks();
+          await waitForRegistrationDrop();
+
+          await browser.url(PAGE_URL);
+          await browser.pause(500);
+          await expect(await readMarker('rpnt-b')).toBe('bbb');
+        } finally {
+          // Removing the action from the config resumes the domain
+          await browser.url('ghostery:panel');
+          await sendMessage({ action: 'e2e:setConfigDomains', domains: {} });
+          await waitForIdleBackgroundTasks();
+        }
+
+        await reloadUntilActive(
+          async () => (await readMarker('rpnt-b')) === 'bbb+',
+          'the scriptlet did not resume after the parent domain was resumed',
         );
       });
 
