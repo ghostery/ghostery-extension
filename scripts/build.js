@@ -57,8 +57,16 @@ const argv = process.argv.slice(2).reduce(
     clean: false,
     watch: false,
     automation: false,
+    lang: 'en',
   },
 );
+
+// UI language of the browser started in the watch mode, e.g. --lang=de
+const [, language, region] = String(argv.lang).match(/^([a-z]{2})(?:[-_]([a-z]{2}))?$/i) || [];
+if (!language) {
+  throw new Error(`Invalid --lang value: ${argv.lang} (use a code like "de" or "pt-BR")`);
+}
+const lang = language.toLowerCase() + (region ? `-${region.toUpperCase()}` : '');
 
 // --- Automation patch ---
 function applyAutomationPatch(distDir) {
@@ -714,17 +722,29 @@ if (argv.watch) {
         let settings;
         switch (argv.target) {
           case 'firefox':
+            // Firefox switches only to a locale its build includes: its own
+            // and en-US. Other languages would need a language pack.
             settings = {
               target: 'firefox-desktop',
               devtools: true,
               pref: {
-                'intl.locale.requested': 'en-US',
-                'intl.accept_languages': 'en-US, en',
+                'intl.locale.requested': lang === 'en' ? 'en-US' : lang,
+                'intl.accept_languages': lang === 'en' ? 'en-US, en' : `${lang}, en-US, en`,
               },
             };
             break;
           case 'chromium': {
             settings = { target: 'chromium' };
+
+            // Chromium on macOS ignores --lang and takes the UI language from
+            // the AppleLanguages user default, which can be set for one launch
+            // as a Cocoa argument. The browser also opens the value as a URL,
+            // so the extra "^" entry makes it an invalid host, and no tab opens.
+            // Other platforms get --lang.
+            settings.args =
+              process.platform === 'darwin'
+                ? ['-AppleLanguages', `("${lang}","^")`]
+                : [`--lang=${lang}`];
 
             switch (argv.browser) {
               case 'brave':
