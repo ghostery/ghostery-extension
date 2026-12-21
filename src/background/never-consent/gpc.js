@@ -26,6 +26,14 @@ import Request from '/utils/request.js';
 
 const GPC_CONTENT_SCRIPT_ID = 'gpc';
 
+// Domains flagged in the remote config as broken when GPC is signaled
+// https://github.com/ghostery/broken-page-reports
+function getDisabledDomains(config) {
+  return Object.keys(config.domains).filter((domain) =>
+    config.hasAction(domain, ACTION_DISABLE_GPC),
+  );
+}
+
 function shouldEnableGPC(options) {
   return (
     options.terms &&
@@ -33,6 +41,30 @@ function shouldEnableGPC(options) {
     options.autoconsent.gpc &&
     !isGloballyPaused(options)
   );
+}
+
+// The header and the content script are updated together: when GPC is turned
+// on or off, or the paused or zapped domains change. The background restarts
+// often, so changes in the remote config apply on its next start.
+function hasChanged(options, lastOptions) {
+  return (
+    !lastOptions ||
+    shouldEnableGPC(options) !== shouldEnableGPC(lastOptions) ||
+    options.mode !== lastOptions.mode ||
+    !isOptionEqual(options.paused, lastOptions.paused) ||
+    !isOptionEqual(options.zapped, lastOptions.zapped)
+  );
+}
+
+// Zap mode signals GPC only on zapped domains (the zap rule removes
+// the header elsewhere), and paused domains don't apply there
+function getExcludedDomains(options, config) {
+  return [
+    ...new Set([
+      ...(options.mode === MODE_ZAP ? [] : Object.keys(options.paused)),
+      ...getDisabledDomains(config),
+    ]),
+  ];
 }
 
 // An invalid match pattern fails the registration, and domains can be
@@ -53,55 +85,40 @@ let config = null;
 //
 // The content script patches the DOM API in the MAIN world at document_start.
 // At that point, it is too late to read the settings; thus, the script is
-// registered (with persistAcrossSessions) for the same domains as the header.
-//
-// Both are updated when GPC is turned on or off, or the paused or zapped
-// domains change. The background restarts often, so changes in the remote
-// config apply on its next start.
-addListener(async function gpc(options, lastOptions) {
-  const enabled = shouldEnableGPC(options);
+// registered (with persistAcrossSessions) while GPC is enabled and
+// unregistered while it is disabled.
+async function updateGPCContentScript(options, lastOptions) {
+  const enabledNow = shouldEnableGPC(options);
 
-  if (
-    lastOptions &&
-    enabled === shouldEnableGPC(lastOptions) &&
-    options.mode === lastOptions.mode &&
-    isOptionEqual(options.paused, lastOptions.paused) &&
-    isOptionEqual(options.zapped, lastOptions.zapped)
-  ) {
-    return;
-  }
+  if (!hasChanged(options, lastOptions)) return;
 
-  // Domains flagged in the remote config as broken when GPC is signaled
-  // https://github.com/ghostery/broken-page-reports
   config = await store.resolve(Config);
-  const disabledDomains = Object.keys(config.domains).filter((domain) =>
-    config.hasAction(domain, ACTION_DISABLE_GPC),
-  );
+  const matches =
+    options.mode === MODE_ZAP
+      ? getMatchPatterns(Object.keys(options.zapped))
+      : ['http://*/*', 'https://*/*'];
 
-  // Zap mode signals GPC only on zapped domains (the zap rule removes
-  // the header elsewhere), and paused domains don't apply there
-  const zapMode = options.mode === MODE_ZAP;
-  const excludedDomains = [
-    ...new Set([...(zapMode ? [] : Object.keys(options.paused)), ...disabledDomains]),
-  ].sort();
-  const matches = zapMode
-    ? getMatchPatterns(Object.keys(options.zapped))
-    : ['http://*/*', 'https://*/*'];
+  const registered =
+    (
+      await chrome.scripting.getRegisteredContentScripts({
+        ids: [GPC_CONTENT_SCRIPT_ID],
+      })
+    ).length > 0;
 
-  const [script] = await chrome.scripting.getRegisteredContentScripts({
-    ids: [GPC_CONTENT_SCRIPT_ID],
-  });
-  if (script) {
-    await chrome.scripting.unregisterContentScripts({ ids: [GPC_CONTENT_SCRIPT_ID] });
+  // Unregister first, as the excluded domains may have changed
+  if (registered) {
+    await chrome.scripting.unregisterContentScripts({
+      ids: [GPC_CONTENT_SCRIPT_ID],
+    });
   }
 
-  if (enabled && matches.length) {
+  if (enabledNow && matches.length) {
     await chrome.scripting.registerContentScripts([
       {
         id: GPC_CONTENT_SCRIPT_ID,
         js: ['/content_scripts/main-world/gpc.js'],
         matches,
-        excludeMatches: getMatchPatterns(excludedDomains),
+        excludeMatches: getMatchPatterns(getExcludedDomains(options, config)),
         runAt: 'document_start',
         matchOriginAsFallback: true,
         allFrames: true,
@@ -109,42 +126,79 @@ addListener(async function gpc(options, lastOptions) {
         persistAcrossSessions: true,
       },
     ]);
+
+    console.log('[autoconsent] GPC content script has been registered');
+  } else if (registered) {
+    console.log('[autoconsent] GPC content script has been unregistered');
   }
+}
 
-  // Firefox sets the header in the webRequest listener below
-  if (__CHROMIUM__) {
-    const [rule] = await getDynamicRulesByIds([GPC_RULE_ID]);
-    const ruleDomains = rule ? (rule.condition.excludedInitiatorDomains ?? []).sort() : null;
+addListener(updateGPCContentScript);
 
-    // The rule persists across restarts, so it is updated only if it differs
-    if (JSON.stringify(ruleDomains) !== JSON.stringify(enabled ? excludedDomains : null)) {
-      await chrome.declarativeNetRequest.updateDynamicRules({
-        removeRuleIds: [GPC_RULE_ID],
-        addRules: enabled
-          ? [
-              {
-                id: GPC_RULE_ID,
-                priority: GPC_RULE_PRIORITY,
-                action: {
-                  type: 'modifyHeaders',
-                  requestHeaders: [{ header: 'Sec-GPC', operation: 'set', value: '1' }],
-                },
-                condition: {
-                  ...(excludedDomains.length && {
-                    excludedInitiatorDomains: excludedDomains,
-                    excludedRequestDomains: excludedDomains,
-                  }),
-                  resourceTypes: ALL_RESOURCE_TYPES,
-                },
-              },
-            ]
-          : [],
-      });
+if (__CHROMIUM__) {
+  async function updateGPCRule(options, lastOptions) {
+    const enabledNow = shouldEnableGPC(options);
+
+    if (!hasChanged(options, lastOptions)) return;
+
+    // Disabled GPC: clear the GPC rule if it exists
+    if (!enabledNow) {
+      const existingRules = await getDynamicRulesByIds([GPC_RULE_ID]);
+      if (existingRules.length) {
+        await chrome.declarativeNetRequest.updateDynamicRules({
+          removeRuleIds: [GPC_RULE_ID],
+        });
+        console.log('[autoconsent] GPC rule has been removed');
+      }
+
+      // Return early, as no update is needed
+      return;
     }
+
+    const excludedDomains = getExcludedDomains(options, await store.resolve(Config));
+
+    const existingRules = await getDynamicRulesByIds([GPC_RULE_ID]);
+    if (existingRules.length) {
+      const existingDomains = existingRules[0].condition.excludedInitiatorDomains || [];
+
+      // The rule matches the expected configuration, so no update is needed
+      if (
+        existingDomains.length === excludedDomains.length &&
+        existingDomains.every((d) => excludedDomains.includes(d))
+      ) {
+        return;
+      }
+    }
+
+    await chrome.declarativeNetRequest.updateDynamicRules({
+      removeRuleIds: [GPC_RULE_ID],
+      addRules: [
+        {
+          id: GPC_RULE_ID,
+          priority: GPC_RULE_PRIORITY,
+          action: {
+            type: 'modifyHeaders',
+            requestHeaders: [{ header: 'Sec-GPC', operation: 'set', value: '1' }],
+          },
+          condition: {
+            ...(excludedDomains.length
+              ? {
+                  excludedInitiatorDomains: excludedDomains,
+                  excludedRequestDomains: excludedDomains,
+                }
+              : {}),
+            resourceTypes: ALL_RESOURCE_TYPES,
+          },
+        },
+      ],
+    });
+
+    console.log('[autoconsent] GPC rule has been updated');
   }
 
-  console.log(`[autoconsent] GPC has been ${enabled ? 'updated' : 'disabled'}`);
-});
+  // Re-evaluate when Options change
+  addListener(updateGPCRule);
+}
 
 if (__FIREFOX__) {
   chrome.webRequest.onBeforeSendHeaders.addListener(
