@@ -211,7 +211,7 @@ export default {
                               ${tracker.name}
                             </ui-text>
                             ${
-                              tracker.organization &&
+                              store.ready(tracker.organization) &&
                               html`
                                 <ui-text type="body-s" color="secondary">
                                   ${tracker.organization.name}
