@@ -171,6 +171,7 @@ export default {
           }
         </div>
         <div layout="column gap">
+          <settings-website-youtube domain="${domain}"></settings-website-youtube>
           <settings-option icon="shield">
             Protection exceptions
             <span slot="description">
