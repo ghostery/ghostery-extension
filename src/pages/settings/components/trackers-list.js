@@ -32,7 +32,7 @@ export default {
             <ui-icon id="arrow" name="chevron-down" layout="size:3" color="secondary"></ui-icon>
             <ui-category-icon name="${name}" layout="size:5 padding"></ui-category-icon>
             <div layout="column gap:0.5">
-              <ui-text type="label-l">${labels.categories[name]}</ui-text>
+              <ui-text type="headline-xs">${labels.categories[name]}</ui-text>
               <div layout="column" layout@768px="row gap">
                 <ui-text type="body-s" color="secondary" layout="width::90px">
                   Activities<span>:</span> ${labels.numberFormatter.format(size)}

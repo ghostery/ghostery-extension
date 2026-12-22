@@ -29,7 +29,7 @@ export default {
 
           <div layout="row gap:2 items:start grow">
             <div layout="column gap:0.5 grow items:start grow self:center">
-              <ui-text id="name" type="headline-s"><slot></slot></ui-text>
+              <ui-text id="name" type="headline-xs"><slot></slot></ui-text>
               <slot name="description"></slot>
               <slot name="footer"></slot>
             </div>
