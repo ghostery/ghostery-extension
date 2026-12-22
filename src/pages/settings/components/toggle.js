@@ -34,8 +34,8 @@ export default {
                 : html`<slot name="icon"></slot>`
             }
 
-            <div layout="column gap:0.5 grow items:start content:center">
-              <ui-text id="name" type="headline-s"><slot></slot></ui-text>
+            <div layout="column gap:0.5 grow items:start">
+              <ui-text id="name" type="headline-xs"><slot></slot></ui-text>
               <slot name="description"></slot>
               <slot name="footer"></slot>
             </div>
