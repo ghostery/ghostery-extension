@@ -16,6 +16,7 @@ import { getOffscreenImageData } from '/ui/wheel.js';
 import Options, { getPausedDetails, MODE_ZAP } from '/store/options.js';
 import TabStats from '/store/tab-stats.js';
 
+import { isMonochromeIconSupported } from '/utils/action.js';
 import { isOpera, isWebkit } from '/utils/browser-info.js';
 import { isSerpSupported } from '/utils/opera.js';
 import * as OptionsObserver from '/utils/options-observer.js';
@@ -36,6 +37,16 @@ const inactiveIcons = Object.keys(icons).reduce((acc, key) => {
   return acc;
 }, {});
 
+// Safari on macOS draws a grayscale icon in the system theme color while the
+// extension has access to the page, as it does for most other extensions.
+// The inactive icons have a colored outline, so they stay gray.
+const monochromeIcons = {};
+const monochromeInactiveIcons = {};
+Object.keys(icons).forEach((key) => {
+  monochromeIcons[key] = icons[key].replace('.', '-monochrome.');
+  monochromeInactiveIcons[key] = icons[key].replace('.', '-monochrome-inactive.');
+});
+
 function setBadgeColor(color = '#3f4146' /* secondary */) {
   chromeAction.setBadgeBackgroundColor({ color });
 }
@@ -49,6 +60,13 @@ OptionsObserver.addListener('terms', async function icon(terms) {
     setBadgeColor();
   }
 });
+
+// Pages without stats, like the settings page or a new tab, show the default icon
+if (isMonochromeIconSupported()) {
+  OptionsObserver.addListener('monochromeIcon', async (monochromeIcon) => {
+    await chromeAction.setIcon({ path: monochromeIcon ? monochromeIcons : icons });
+  });
+}
 
 async function hasAccessToPage(tabId) {
   try {
@@ -75,12 +93,16 @@ async function refreshIcon(tabId) {
 
   const paused = !!getPausedDetails(options, stats.hostname);
   const inactive = options.mode !== MODE_ZAP && (!options.terms || paused);
+  // The option can come from a backup of another platform
+  const monochrome = isMonochromeIconSupported() && options.monochromeIcon;
 
   const data = {};
   if (options.trackerWheel && stats.categories.length > 0) {
     data.imageData = getOffscreenImageData(128, stats.categories, { grayscale: inactive });
+  } else if (inactive) {
+    data.path = monochrome ? monochromeInactiveIcons : inactiveIcons;
   } else {
-    data.path = inactive ? inactiveIcons : icons;
+    data.path = monochrome ? monochromeIcons : icons;
   }
 
   // Note: Even in MV3, this is not (yet) returning a promise.

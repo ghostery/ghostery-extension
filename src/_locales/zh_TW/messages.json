@@ -786,6 +786,9 @@
   "manually_adjusted": {
     "message": "手動調整"
   },
+  "matches_the_ghostery_icon_in_the_browser_toolbar_to_your_system_accent_color_": {
+    "message": "使瀏覽器工具列中的 Ghostery 圖示與系統強調顏色一致。"
+  },
   "maybe_later": {
     "message": "稍後再說"
   },
@@ -801,6 +804,9 @@
   },
   "modify_the_recommended_blocking_settings_for_every_website_": {
     "message": "為每個網站調整建議的封鎖設定。"
+  },
+  "monochrome_icon": {
+    "message": "單色圖示"
   },
   "monthly": {
     "message": "每月"

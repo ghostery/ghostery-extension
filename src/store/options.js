@@ -87,6 +87,7 @@ const Options = {
   panel: { statsType: 'graph', notifications: true },
   contextMenu: true,
   theme: '',
+  monochromeIcon: false,
 
   // Tracker exceptions
   exceptions: store.record({ global: false, domains: [String] }),

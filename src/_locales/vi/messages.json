@@ -729,6 +729,9 @@
   "manually_adjusted": {
     "message": "Điều chỉnh thủ công"
   },
+  "matches_the_ghostery_icon_in_the_browser_toolbar_to_your_system_accent_color_": {
+    "message": "Điều chỉnh biểu tượng Ghostery trên thanh công cụ của trình duyệt theo màu nhấn của hệ thống."
+  },
   "maybe_later": {
     "message": "Để sau"
   },
@@ -744,6 +747,9 @@
   },
   "modify_the_recommended_blocking_settings_for_every_website_": {
     "message": "Modify the recommended blocking settings for every website."
+  },
+  "monochrome_icon": {
+    "message": "Biểu tượng đơn sắc"
   },
   "monthly": {
     "message": "Hàng tháng"
