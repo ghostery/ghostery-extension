@@ -200,6 +200,12 @@ const config = {
   root: options.srcDir,
   resolve: {
     mainFields: ['module', 'browser', 'jsnext:main', 'jsnext'],
+    alias: {
+      // linkedom comes from @whotracksme/reporting. Its worker version is a single ES module,
+      // while the default one imports canvas and cssom, and rolldown breaks circular
+      // CommonJS modules of cssom when it preserves modules (rolldown/rolldown#11348)
+      'linkedom/cached': 'linkedom/worker',
+    },
   },
   define: {
     // platforms
@@ -498,8 +504,6 @@ const buildPromise = build({
         // Prevents from processing re2-wasm deep dependency of the @ghostery/urlfilter2dnr package
         // The library is not used in the final code
         '@adguard/re2-wasm',
-        // Prevents from loading canvas dependency of linkedom
-        'canvas',
       ],
       output: {
         dir: options.outDir,
@@ -582,22 +586,6 @@ const buildPromise = build({
         files.forEach((file) => {
           cpSync(resolve(srcDir, file), resolve(outDir, file));
         });
-      },
-    },
-
-    // Fix circular CJS dependencies (e.g. cssom) broken by preserveModules.
-    // Rolldown emits `export default require_X()` which eagerly evaluates CJS
-    // wrappers during module init, triggering circular calls. The named export
-    // `require_X` (the lazy wrapper function) is sufficient for all consumers.
-    {
-      name: 'fix-circular-cjs',
-      generateBundle(options, bundle) {
-        for (const chunk of Object.values(bundle)) {
-          if (chunk.type !== 'chunk') continue;
-          if (!chunk.code.includes('__commonJSMin')) continue;
-          // Remove `export default require_X();` — keep only the named export
-          chunk.code = chunk.code.replace(/^export default require_\w+\(\);\n?/m, '');
-        }
       },
     },
 
