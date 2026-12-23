@@ -100,6 +100,9 @@
   "all_information_displayed_on_the_whotracks_me_tab_or_@_0__is_an_aggregate_of_facts_about_web_trackers__these_reports_power_ghostery_s_anti_tracking_technology__protecting_the_entire_community_": {
     "message": "所有顯示在 WhoTracks.Me 標籤或 $${0} 上的信息都是關於網路追蹤器的事實彙總。這些報告為 Ghostery 的反追蹤技術提供支持，保護整個社群。"
   },
+  "all_its_settings_will_be_reset_to_default_": {
+    "message": "其所有設定將重設為預設值。"
+  },
   "all_sites": {
     "message": "所有網站"
   },
@@ -206,6 +209,9 @@
   },
   "blocked_on_this_website": {
     "message": "在這個網站被封鎖"
+  },
+  "blocked_video_detection": {
+    "message": "偵測被封鎖的影片"
   },
   "blocking_has_been_paused_temporarily__and_only_on_this_page__consider_pausing_other_adblockers_for_best_results_": {
     "message": "暫時停止封鎖，僅限於此頁面。為獲得最佳效果，請考慮暫停其他廣告攔截器。"
@@ -1160,6 +1166,9 @@
   },
   "show_all": {
     "message": "顯示全部"
+  },
+  "shows_an_option_to_open_the_video_in_a_private_window_when_youtube_blocks_it_": {
+    "message": "當 YouTube 封鎖影片時，顯示在私人視窗中開啟該影片的選項。"
   },
   "shows_ghostery_options_in_your_browser_s_right_click_menu_": {
     "message": "在瀏覽器的右鍵選單中顯示 Ghostery 選項。"

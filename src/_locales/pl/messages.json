@@ -100,6 +100,9 @@
   "all_information_displayed_on_the_whotracks_me_tab_or_@_0__is_an_aggregate_of_facts_about_web_trackers__these_reports_power_ghostery_s_anti_tracking_technology__protecting_the_entire_community_": {
     "message": "Wszystkie informacje wyświetlane na karcie WhoTracks.Me lub $${0} są zbiorem faktów o trackerach. Te raporty zasilają technologię antyśledzącą Ghostery, chroniąc całą społeczność."
   },
+  "all_its_settings_will_be_reset_to_default_": {
+    "message": "Wszystkie jej ustawienia zostaną przywrócone do wartości domyślnych."
+  },
   "all_sites": {
     "message": "Wszystkie witryny"
   },
@@ -206,6 +209,9 @@
   },
   "blocked_on_this_website": {
     "message": "Zablokowany na tej stronie"
+  },
+  "blocked_video_detection": {
+    "message": "Wykrywanie zablokowanych filmów"
   },
   "blocking_has_been_paused_temporarily__and_only_on_this_page__consider_pausing_other_adblockers_for_best_results_": {
     "message": "Blokowanie zostało tymczasowo wstrzymane i dotyczy tylko tej strony. Aby uzyskać najlepsze wyniki, rozważ wstrzymanie innych blokad reklam."
@@ -1160,6 +1166,9 @@
   },
   "show_all": {
     "message": "Pokaż wszystkie"
+  },
+  "shows_an_option_to_open_the_video_in_a_private_window_when_youtube_blocks_it_": {
+    "message": "Pokazuje opcję otwarcia filmu w prywatnym oknie, gdy YouTube go zablokuje."
   },
   "shows_ghostery_options_in_your_browser_s_right_click_menu_": {
     "message": "Pokazuje opcje Ghostery w menu kontekstowym przeglądarki."

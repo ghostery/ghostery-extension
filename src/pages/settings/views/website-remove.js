@@ -15,6 +15,9 @@ import { ACTION_PAUSE_ASSISTANT } from '@ghostery/config';
 import { dismissAction } from '/store/config.js';
 import ElementPickerSelectors from '/store/element-picker-selectors.js';
 import Options, { MODE_ZAP } from '/store/options.js';
+import Youtube, { YOUTUBE_DOMAIN } from '/store/youtube.js';
+
+import { matchesDomain } from '/utils/domains.js';
 
 const MAX_DOMAIN_LENGTH = 20;
 
@@ -43,6 +46,8 @@ function remove({ options, domain, scope }, event) {
   if (options.paused[domain]?.assist) dismissAction(domain, ACTION_PAUSE_ASSISTANT);
 
   store.set(ElementPickerSelectors, { hostnames: { [domain]: null } });
+
+  if (matchesDomain(domain, YOUTUBE_DOMAIN)) store.set(Youtube, { wall: true });
 
   router.resolve(
     event,
@@ -88,7 +93,7 @@ export default {
                     ${msg.html`Remove <strong>${shortDomain}</strong> from your list?`}
                   </ui-text>
                   <ui-text type="body-s" color="tertiary">
-                    Its protection status, exceptions and blocked elements will be reset to default.
+                    All its settings will be reset to default.
                   </ui-text>
                 `
           }

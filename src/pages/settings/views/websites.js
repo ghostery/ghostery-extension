@@ -15,8 +15,10 @@ import { ACTION_PAUSE_ASSISTANT } from '@ghostery/config';
 import Config from '/store/config.js';
 import Options, { MODE_DEFAULT, MODE_ZAP, GLOBAL_PAUSE_ID } from '/store/options.js';
 import ElementPickerSelectors from '/store/element-picker-selectors.js';
+import Youtube, { YOUTUBE_DOMAIN } from '/store/youtube.js';
 
 import { numberFormatter } from '/ui/labels.js';
+import { matchesDomain } from '/utils/domains.js';
 
 import NoWebsitesSVG from '../assets/no_websites.svg';
 
@@ -40,16 +42,17 @@ export default {
   config: store(Config),
   options: store(Options),
   elementPickerSelectors: store(ElementPickerSelectors),
+  youtube: store(Youtube),
   query: '',
-  websites: ({ config, options, elementPickerSelectors, query }) => {
-    if (!store.ready(config, options, elementPickerSelectors)) return [];
+  websites: ({ config, options, elementPickerSelectors, youtube, query }) => {
+    if (!store.ready(config, options, elementPickerSelectors, youtube)) return [];
 
     query = query.toLowerCase().trim();
 
     let websites;
     if (options.mode === MODE_DEFAULT) {
       websites = Object.entries(options.paused)
-        .filter(({ id }) => id !== GLOBAL_PAUSE_ID)
+        .filter(([id]) => id !== GLOBAL_PAUSE_ID)
         .filter(
           ([id, { assist }]) =>
             // Only show assisted domains if the action is enabled
@@ -100,6 +103,20 @@ export default {
         }
       });
     });
+
+    // Add YouTube when its wall detection is off, which applies to all of its hostnames
+    if (!youtube.wall) {
+      const website = websites.find((e) => matchesDomain(e.id, YOUTUBE_DOMAIN));
+      if (website) {
+        website.counter += 1;
+      } else if (options.mode === MODE_DEFAULT) {
+        websites.push({
+          id: YOUTUBE_DOMAIN,
+          exceptions: new Set(),
+          counter: 1,
+        });
+      }
+    }
 
     return websites
       .filter(({ id }) => id.includes(query))

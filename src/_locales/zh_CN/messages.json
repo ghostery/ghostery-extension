@@ -100,6 +100,9 @@
   "all_information_displayed_on_the_whotracks_me_tab_or_@_0__is_an_aggregate_of_facts_about_web_trackers__these_reports_power_ghostery_s_anti_tracking_technology__protecting_the_entire_community_": {
     "message": "所有显示在 WhoTracks.Me 标签或 $${0} 上的信息都是关于网络追踪器事实的汇总。这些报告为 Ghostery 的反追踪技术提供支持，保护整个社区。"
   },
+  "all_its_settings_will_be_reset_to_default_": {
+    "message": "其所有设置将重置为默认值。"
+  },
   "all_sites": {
     "message": "所有网站"
   },
@@ -206,6 +209,9 @@
   },
   "blocked_on_this_website": {
     "message": "在此网站上被阻止"
+  },
+  "blocked_video_detection": {
+    "message": "检测被阻止的视频"
   },
   "blocking_has_been_paused_temporarily__and_only_on_this_page__consider_pausing_other_adblockers_for_best_results_": {
     "message": "阻止功能已暂时暂停，并且仅在此页面上暂停。为了获得最佳效果，请考虑暂停其他广告拦截器。"
@@ -1160,6 +1166,9 @@
   },
   "show_all": {
     "message": "展示所有"
+  },
+  "shows_an_option_to_open_the_video_in_a_private_window_when_youtube_blocks_it_": {
+    "message": "当 YouTube 阻止视频播放时，显示在无痕窗口中打开该视频的选项。"
   },
   "shows_ghostery_options_in_your_browser_s_right_click_menu_": {
     "message": "在浏览器右键菜单中显示 Ghostery 选项。"
