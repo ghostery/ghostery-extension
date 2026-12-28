@@ -100,6 +100,9 @@
   "all_information_displayed_on_the_whotracks_me_tab_or_@_0__is_an_aggregate_of_facts_about_web_trackers__these_reports_power_ghostery_s_anti_tracking_technology__protecting_the_entire_community_": {
     "message": "WhoTracks.Me 탭 또는 $${0}에 표시된 모든 정보는 웹 추적기에 대한 사실을 집계한 것입니다. 이러한 보고서는 Ghostery의 추적 방지 기술을 지원하여 전체 커뮤니티를 보호합니다."
   },
+  "all_its_settings_will_be_reset_to_default_": {
+    "message": "이 웹 사이트의 모든 설정이 기본값으로 재설정됩니다."
+  },
   "all_sites": {
     "message": "모든 사이트"
   },
@@ -206,6 +209,9 @@
   },
   "blocked_on_this_website": {
     "message": "이 웹 사이트에서 차단됨"
+  },
+  "blocked_video_detection": {
+    "message": "차단된 동영상 감지"
   },
   "blocking_has_been_paused_temporarily__and_only_on_this_page__consider_pausing_other_adblockers_for_best_results_": {
     "message": "이 페이지에서 차단이 일시중지되었습니다. 다른 광고 차단기도 비활성화하면 문제 해결에 도움이 될 수 있습니다."
@@ -1160,6 +1166,9 @@
   },
   "show_all": {
     "message": "모두 보기"
+  },
+  "shows_an_option_to_open_the_video_in_a_private_window_when_youtube_blocks_it_": {
+    "message": "YouTube에서 동영상을 차단하면 시크릿 창에서 열 수 있는 옵션을 표시합니다."
   },
   "shows_ghostery_options_in_your_browser_s_right_click_menu_": {
     "message": "브라우저의 오른쪽 클릭 메뉴에 Ghostery 옵션을 표시합니다."

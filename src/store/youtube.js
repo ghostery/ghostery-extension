@@ -13,11 +13,14 @@ import { store } from 'hybrids';
 
 import { safeForStorage } from '/utils/storage.js';
 
+export const YOUTUBE_DOMAIN = 'youtube.com';
+
 const Youtube = {
   // Navigations on YouTube, both full page loads and in-app navigations
   visits: 0,
 
-  // Wall notification, which the user can turn off with "Don't ask again"
+  // Wall notification, which the user can turn off with "Don't ask again",
+  // and turn on or off in the YouTube website settings
   wall: true,
 
   [store.connect]: {

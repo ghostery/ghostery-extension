@@ -100,6 +100,9 @@
   "all_information_displayed_on_the_whotracks_me_tab_or_@_0__is_an_aggregate_of_facts_about_web_trackers__these_reports_power_ghostery_s_anti_tracking_technology__protecting_the_entire_community_": {
     "message": "Todas as informações exibidas na guia WhoTracks.Me ou $${0} são um agregado de fatos sobre rastreadores da web. Esses relatórios alimentam a tecnologia anti-rastreamento da Ghostery, protegendo toda a comunidade."
   },
+  "all_its_settings_will_be_reset_to_default_": {
+    "message": "Todas as configurações do site serão redefinidas para o padrão."
+  },
   "all_sites": {
     "message": "Todos os sites"
   },
@@ -206,6 +209,9 @@
   },
   "blocked_on_this_website": {
     "message": "Bloqueado neste site"
+  },
+  "blocked_video_detection": {
+    "message": "Detecção de vídeos bloqueados"
   },
   "blocking_has_been_paused_temporarily__and_only_on_this_page__consider_pausing_other_adblockers_for_best_results_": {
     "message": "O bloqueio foi pausado temporariamente, e apenas nesta página. Considere pausar outros bloqueadores de anúncios para obter melhores resultados."
@@ -1160,6 +1166,9 @@
   },
   "show_all": {
     "message": "Mostrar tudo"
+  },
+  "shows_an_option_to_open_the_video_in_a_private_window_when_youtube_blocks_it_": {
+    "message": "Sugere abrir o vídeo em uma janela privada quando o YouTube o bloqueia."
   },
   "shows_ghostery_options_in_your_browser_s_right_click_menu_": {
     "message": "Mostra as opções do Ghostery no menu de clique com o botão direito do seu navegador."

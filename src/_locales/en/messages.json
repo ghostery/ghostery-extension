@@ -100,6 +100,9 @@
   "all_information_displayed_on_the_whotracks_me_tab_or_@_0__is_an_aggregate_of_facts_about_web_trackers__these_reports_power_ghostery_s_anti_tracking_technology__protecting_the_entire_community_": {
     "message": "All information displayed on the WhoTracks.Me Tab or $${0} is an aggregate of facts about web trackers. These reports power Ghostery's anti-tracking technology, protecting the entire community."
   },
+  "all_its_settings_will_be_reset_to_default_": {
+    "message": "All its settings will be reset to default."
+  },
   "all_sites": {
     "message": "All sites"
   },
@@ -206,6 +209,9 @@
   },
   "blocked_on_this_website": {
     "message": "Blocked on this website"
+  },
+  "blocked_video_detection": {
+    "message": "Blocked video detection"
   },
   "blocking_has_been_paused_temporarily__and_only_on_this_page__consider_pausing_other_adblockers_for_best_results_": {
     "message": "Blocking has been paused temporarily, and only on this page. Consider pausing other adblockers for best results."
@@ -684,9 +690,6 @@
   "it_might_sign_you_out_of_your_accounts_": {
     "message": "It might sign you out of your accounts."
   },
-  "its_protection_status__exceptions_and_blocked_elements_will_be_reset_to_default_": {
-    "message": "Its protection status, exceptions and blocked elements will be reset to default."
-  },
   "its_rules_will_stop_applying__you_can_add_it_again_anytime_with_its_url_": {
     "message": "Its rules will stop applying. You can add it again anytime with its URL."
   },
@@ -1142,6 +1145,9 @@
   },
   "show_all": {
     "message": "Show all"
+  },
+  "shows_an_option_to_open_the_video_in_a_private_window_when_youtube_blocks_it_": {
+    "message": "Shows an option to open the video in a private window when YouTube blocks it."
   },
   "shows_ghostery_options_in_your_browser_s_right_click_menu_": {
     "message": "Shows Ghostery options in your browser’s right-click menu."

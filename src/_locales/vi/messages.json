@@ -82,6 +82,9 @@
   "all_information_displayed_on_the_whotracks_me_tab_or_@_0__is_an_aggregate_of_facts_about_web_trackers__these_reports_power_ghostery_s_anti_tracking_technology__protecting_the_entire_community_": {
     "message": "Tất cả thông tin hiển thị trên thẻ WhoTracks.Me hoặc $${0} là tổng hợp các dữ kiện về trình theo dõi web. Những báo cáo này cung cấp sức mạnh cho công nghệ chống theo dõi của Ghostery, bảo vệ toàn bộ cộng đồng."
   },
+  "all_its_settings_will_be_reset_to_default_": {
+    "message": "Tất cả cài đặt của trang sẽ được đặt lại về mặc định."
+  },
   "all_time": {
     "message": "Mọi lúc"
   },
@@ -176,6 +179,9 @@
   },
   "blocked_on_this_website": {
     "message": "Đã chặn trên trang web này"
+  },
+  "blocked_video_detection": {
+    "message": "Phát hiện video bị chặn"
   },
   "blocking_has_been_paused_temporarily__and_only_on_this_page__consider_pausing_other_adblockers_for_best_results_": {
     "message": "Việc chặn đã tạm thời bị dừng, và chỉ trên trang này. Hãy cân nhắc tạm dừng các trình chặn quảng cáo khác để có kết quả tốt nhất."
@@ -1067,6 +1073,9 @@
   },
   "show_all": {
     "message": "Hiển thị tất cả"
+  },
+  "shows_an_option_to_open_the_video_in_a_private_window_when_youtube_blocks_it_": {
+    "message": "Hiển thị tùy chọn mở video trong cửa sổ riêng tư khi YouTube chặn video đó."
   },
   "shows_ghostery_options_in_your_browser_s_right_click_menu_": {
     "message": "Hiển thị các tùy chọn của Ghostery trong menu chuột phải của trình duyệt."
