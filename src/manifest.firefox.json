@@ -68,6 +68,7 @@
     },
     {
       "js": ["content_scripts/youtube.js"],
+      "css": ["content_scripts/sponsorblock/timeline.css"],
       "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
       "run_at": "document_start"
     },

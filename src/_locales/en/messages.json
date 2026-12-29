@@ -1184,6 +1184,18 @@
   "something_wrong_": {
     "message": "Something wrong?"
   },
+  "sponsorblock_segment": {
+    "message": "Sponsored segment",
+    "description": "Label beside the time when hovering over a sponsored segment on the YouTube timeline"
+  },
+  "sponsorblock_skipped": {
+    "message": "Sponsor skipped",
+    "description": "Notification in the YouTube player after skipping a sponsored segment"
+  },
+  "sponsorblock_undo": {
+    "message": "Undo",
+    "description": "Button that returns to the start of the skipped segment in the YouTube player"
+  },
   "start_browsing": {
     "message": "Start browsing"
   },

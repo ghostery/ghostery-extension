@@ -11,6 +11,7 @@
 
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 import { store } from 'hybrids';
 
 import Options, { GLOBAL_PAUSE_ID, MODE_ZAP } from '/store/options.js';
@@ -90,5 +91,129 @@ describe('SponsorBlock', () => {
     assert.deepEqual(await getSponsorSegments(VIDEO_ID, HOST), []);
     fetch.mock.mockImplementation(async () => new Response(null, { status: 503 }));
     await assert.rejects(getSponsorSegments(VIDEO_ID, HOST), /503/);
+  });
+});
+
+describe('SponsorBlock playback', () => {
+  async function setup(t, getSegments) {
+    const events = {};
+    class Video {
+      isConnected = true;
+      duration = 60;
+      currentTime = 10;
+      closest(selector) {
+        if (selector === '#movie_player' || (selector === '.ad-showing' && this.ad))
+          return this.player;
+      }
+    }
+    const video = new Video();
+    const overlay = {
+      mark() {},
+      remove() {},
+      notify(undo) {
+        this.undo = undo;
+      },
+    };
+    video.player = { overlay };
+    t.mock.module('../../src/content_scripts/sponsorblock/overlay.js', {
+      exports: { createOverlay: (player) => player.overlay },
+    });
+    const { setupSponsorBlock } = await import('../../src/content_scripts/sponsorblock/index.js');
+
+    const originalChrome = global.chrome;
+    t.after(() => {
+      global.chrome = originalChrome;
+      delete global.HTMLVideoElement;
+      delete global.document;
+      delete global.window;
+      delete global.location;
+    });
+    global.HTMLVideoElement = Video;
+    global.location = new URL(`https://${HOST}/watch?v=${VIDEO_ID}`);
+    global.window = new EventTarget();
+    global.document = {
+      querySelectorAll: () => [],
+      querySelector: () => video,
+      addEventListener: (type, cb) => (events[type] = () => cb({ target: video })),
+    };
+    global.chrome = {
+      runtime: { sendMessage: getSegments },
+      storage: {
+        local: {
+          get: async () => ({ youtube: { sponsorBlock: true } }),
+          onChanged: { addListener: (cb) => (events.change = cb) },
+        },
+      },
+    };
+    setupSponsorBlock('navigate');
+    await setImmediate();
+    return { video, events, overlay };
+  }
+
+  it('respects Undo and manual seeks but ignores ad seeks and stale durations', async (t) => {
+    const { video, events, overlay } = await setup(t, async () => [
+      { start: 10, end: 15, duration: 62 },
+      { start: 20, end: 30, duration: 0 },
+    ]);
+    assert.equal(video.currentTime, 10);
+    video.duration = 61;
+    events.durationchange();
+    assert.equal(video.currentTime, 15);
+    events.seeking();
+    overlay.undo();
+    assert.equal(video.currentTime, 10);
+    video.currentTime = 9.999999;
+    events.seeking();
+    video.currentTime = 11;
+    events.timeupdate();
+    assert.equal(video.currentTime, 11);
+
+    video.currentTime = 22;
+    events.seeking();
+    events.timeupdate();
+    assert.equal(video.currentTime, 22);
+    video.ad = true;
+    video.currentTime = 12;
+    events.seeking();
+    events.timeupdate();
+    assert.equal(video.currentTime, 12);
+    video.ad = false;
+    events.timeupdate();
+    assert.equal(video.currentTime, 15);
+  });
+
+  it('keeps Undo when the player changes, but not when the video ID changes', async (t) => {
+    const { video, events, overlay } = await setup(t, async () => [
+      { start: 10, end: 20, duration: 60 },
+    ]);
+    assert.equal(video.currentTime, 20);
+    events.seeking();
+    overlay.undo();
+    events.seeking();
+
+    video.currentTime = 12;
+    video.player = { overlay };
+    events.timeupdate();
+    await setImmediate();
+    assert.equal(video.currentTime, 12);
+
+    global.location.search = '?v=otherVideo1';
+    events.timeupdate();
+    await setImmediate();
+    assert.equal(video.currentTime, 20);
+  });
+
+  it('discards a pending lookup even if the same video is enabled again', async (t) => {
+    const pending = Promise.withResolvers();
+    const requests = [pending.promise, Promise.resolve([{ start: 20, end: 27, duration: 60 }])];
+    const { video, events } = await setup(t, () => requests.shift());
+    events.change({ youtube: { newValue: { sponsorBlock: false } } });
+    events.change({ youtube: { newValue: { sponsorBlock: true } } });
+    pending.resolve([{ start: 9, end: 17, duration: 60 }]);
+    await setImmediate();
+    assert.equal(video.currentTime, 10);
+    video.currentTime = 21;
+    events.timeupdate();
+    assert.equal(video.currentTime, 27);
   });
 });

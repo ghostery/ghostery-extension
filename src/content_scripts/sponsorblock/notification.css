@@ -1,0 +1,69 @@
+/**
+ * Ghostery Browser Extension
+ * https://www.ghostery.com/
+ *
+ * Copyright 2017-present Ghostery GmbH. All rights reserved.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0
+ */
+
+:host {
+  all: initial;
+  position: absolute;
+  left: 12px;
+  bottom: 64px;
+  z-index: 100;
+}
+
+div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 10px;
+  border-radius: 8px;
+  background: rgb(28 28 28 / 90%);
+  color: white;
+  font:
+    500 14px/20px Roboto,
+    Arial,
+    sans-serif;
+  animation: show 0.2s ease-out;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+}
+
+svg path:first-child {
+  fill: none;
+}
+
+svg path:last-child {
+  fill: currentColor;
+}
+
+button {
+  all: unset;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 15%);
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgb(255 255 255 / 25%);
+}
+
+button:focus-visible {
+  outline: 2px solid white;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

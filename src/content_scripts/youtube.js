@@ -9,6 +9,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0
  */
 
+import { setupSponsorBlock } from './sponsorblock/index.js';
+
 const WALL_SELECTORS = [
   // Based on https://github.com/AdguardTeam/AdguardFilters/blob/e5ae8e3194f8d18bdcc660d4c42282e4a96ca5b9/AnnoyancesFilter/Popups/sections/antiadblock.txt#L2044
   'ytd-watch-flexy:not([hidden]) ytd-enforcement-message-view-model > div.ytd-enforcement-message-view-model',
@@ -130,6 +132,8 @@ function detectVideoEnd(cb) {
     { capture: true },
   );
 }
+
+setupSponsorBlock(NAVIGATE_FINISH_EVENT);
 
 if (!chrome.extension.inIncognitoContext) {
   if (__CHROMIUM__) {
