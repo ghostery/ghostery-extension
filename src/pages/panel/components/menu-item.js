@@ -24,6 +24,7 @@ export default {
         <a
           href="${href}"
           layout="grid:max|1|max items:center:start gap:1.5 padding margin:0:1"
+          layout@(min-height:800px)="padding:1.5"
           onclick="${internal ? undefined : openHref}"
         >
           <ui-icon name="${icon}" color="secondary" layout="size:2.5"></ui-icon>
