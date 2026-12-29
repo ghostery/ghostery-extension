@@ -15,7 +15,7 @@ import { ACTION_PAUSE_ASSISTANT } from '@ghostery/config';
 import { dismissAction } from '/store/config.js';
 import ElementPickerSelectors from '/store/element-picker-selectors.js';
 import Options, { MODE_ZAP } from '/store/options.js';
-import Youtube, { YOUTUBE_DOMAIN } from '/store/youtube.js';
+import Youtube, { DEFAULT_YOUTUBE_SETTINGS, YOUTUBE_DOMAIN } from '/store/youtube.js';
 
 import { matchesDomain } from '/utils/domains.js';
 
@@ -47,7 +47,7 @@ function remove({ options, domain, scope }, event) {
 
   store.set(ElementPickerSelectors, { hostnames: { [domain]: null } });
 
-  if (matchesDomain(domain, YOUTUBE_DOMAIN)) store.set(Youtube, { wall: true });
+  if (matchesDomain(domain, YOUTUBE_DOMAIN)) store.set(Youtube, DEFAULT_YOUTUBE_SETTINGS);
 
   router.resolve(
     event,

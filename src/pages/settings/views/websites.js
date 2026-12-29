@@ -15,7 +15,7 @@ import { ACTION_PAUSE_ASSISTANT } from '@ghostery/config';
 import Config from '/store/config.js';
 import Options, { MODE_DEFAULT, MODE_ZAP, GLOBAL_PAUSE_ID } from '/store/options.js';
 import ElementPickerSelectors from '/store/element-picker-selectors.js';
-import Youtube, { YOUTUBE_DOMAIN } from '/store/youtube.js';
+import Youtube, { DEFAULT_YOUTUBE_SETTINGS, YOUTUBE_DOMAIN } from '/store/youtube.js';
 
 import { numberFormatter } from '/ui/labels.js';
 import { matchesDomain } from '/utils/domains.js';
@@ -104,16 +104,19 @@ export default {
       });
     });
 
-    // Add YouTube when its wall detection is off, which applies to all of its hostnames
-    if (!youtube.wall) {
+    // Count each changed setting once across all YouTube hostnames.
+    const youtubeChanges = Object.entries(DEFAULT_YOUTUBE_SETTINGS).filter(
+      ([key, value]) => youtube[key] !== value,
+    ).length;
+    if (youtubeChanges) {
       const website = websites.find((e) => matchesDomain(e.id, YOUTUBE_DOMAIN));
       if (website) {
-        website.counter += 1;
+        website.counter += youtubeChanges;
       } else if (options.mode === MODE_DEFAULT) {
         websites.push({
           id: YOUTUBE_DOMAIN,
           exceptions: new Set(),
-          counter: 1,
+          counter: youtubeChanges,
         });
       }
     }

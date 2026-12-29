@@ -14,6 +14,7 @@ import { html, store } from 'hybrids';
 import Youtube, { YOUTUBE_DOMAIN } from '/store/youtube.js';
 
 import { matchesDomain } from '/utils/domains.js';
+import { SPONSORBLOCK_URL } from '/utils/urls.js';
 
 export default {
   domain: '',
@@ -34,6 +35,18 @@ export default {
               Blocked video detection
               <span slot="description">
                 Shows an option to open the video in a private window when YouTube blocks it.
+              </span>
+            </settings-toggle>
+            <settings-toggle
+              icon="block-ads"
+              value="${youtube.sponsorBlock}"
+              onchange="${html.set(youtube, 'sponsorBlock')}"
+              data-qa="toggle:youtube:sponsorBlock"
+            >
+              Sponsored video segments
+              <span slot="description">
+                Automatically skip sponsored segments in videos. Uses community data from
+                SponsorBlock (${SPONSORBLOCK_URL}).
               </span>
             </settings-toggle>
           </div>

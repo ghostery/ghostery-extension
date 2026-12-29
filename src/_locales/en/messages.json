@@ -155,6 +155,9 @@
   "automatically_rejects_cookie_consent_notices_": {
     "message": "Automatically rejects cookie consent notices."
   },
+  "automatically_skip_sponsored_segments_in_videos__uses_community_data_from_sponsorblock__@_0___": {
+    "message": "Automatically skip sponsored segments in videos. Uses community data from SponsorBlock ($${0})."
+  },
   "back": {
     "message": "Back"
   },
@@ -1195,6 +1198,9 @@
   "sponsorblock_undo": {
     "message": "Undo",
     "description": "Button that returns to the start of the skipped segment in the YouTube player"
+  },
+  "sponsored_video_segments": {
+    "message": "Sponsored video segments"
   },
   "start_browsing": {
     "message": "Start browsing"
