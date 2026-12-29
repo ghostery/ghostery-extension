@@ -40,6 +40,7 @@ export const DISTRACTIONS_LEARN_MORE_URL = `https://www.${GHOSTERY_DOMAIN}/blog/
 export const PRIVACY_DIGEST_LATEST_EDITION_URL = `https://www.${GHOSTERY_DOMAIN}/privacy-digest/latest.json`;
 
 export const YOUTUBE_AD_BLOCKER_PAGE_URL = `https://www.${GHOSTERY_DOMAIN}/ghostery-ad-blocker-youtube`;
+export const SPONSORBLOCK_URL = 'https://sponsor.ajay.app';
 
 export const ZAP_AUTORELOAD_DISABLED_HOSTNAMES = ['youtube.com'];
 

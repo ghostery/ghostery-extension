@@ -19,6 +19,7 @@ import { isWebkit } from '/utils/browser-info.js';
 import sequence from '/utils/sequence.js';
 
 import { openNotification, closeNotification } from './notifications.js';
+import { getSponsorSegments } from './sponsorblock.js';
 
 // Number of visits on YouTube, after which the share notification shows up
 const SHARE_VISITS_THRESHOLD = __DEBUG__ ? 1 : 500;
@@ -29,13 +30,21 @@ const countVisit = sequence(async () => {
   await store.set(Youtube, { visits: visits + 1 });
 });
 
-chrome.runtime.onMessage.addListener((msg, sender) => {
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   const tabId = sender.tab?.id;
   if (!tabId || !sender.url) return false;
 
   const hostname = new URL(sender.url).hostname;
 
   switch (msg.action) {
+    case 'youtube:sponsor-segments': {
+      getSponsorSegments(msg.videoId, hostname).then(sendResponse, (error) => {
+        console.warn('[youtube] Failed to load sponsor segments:', error);
+        sendResponse([]);
+      });
+      return true;
+    }
+
     case 'youtube:ads': {
       console.log('[youtube] Ad detected while playing a video');
       (async () => {

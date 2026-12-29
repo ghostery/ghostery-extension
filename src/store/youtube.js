@@ -15,13 +15,17 @@ import { safeForStorage } from '/utils/storage.js';
 
 export const YOUTUBE_DOMAIN = 'youtube.com';
 
+// Website settings apply to all YouTube hosts. Keep the visit counter on reset.
+export const DEFAULT_YOUTUBE_SETTINGS = {
+  wall: true,
+  sponsorBlock: false,
+};
+
 const Youtube = {
   // Navigations on YouTube, both full page loads and in-app navigations
   visits: 0,
 
-  // Wall notification, which the user can turn off with "Don't ask again",
-  // and turn on or off in the YouTube website settings
-  wall: true,
+  ...DEFAULT_YOUTUBE_SETTINGS,
 
   [store.connect]: {
     async get() {
