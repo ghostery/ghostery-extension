@@ -36,22 +36,28 @@ export default async function convert(filters) {
     if (chrome.offscreen) closeOffscreenDocument();
   }
 
-  for (const [index, rule] of result.rules.entries()) {
+  // One unsupported regex fails the whole DNR update, so every regex is checked.
+  // A redirect with `regexSubstitution` needs capturing groups, which compile larger.
+  const rules = [];
+  for (const rule of result.rules) {
     if (rule.condition.regexFilter) {
       const { isSupported, reason } = await chrome.declarativeNetRequest.isRegexSupported({
         regex: rule.condition.regexFilter,
+        requireCapturing: !!rule.action.redirect?.regexSubstitution,
       });
 
       if (!isSupported) {
         result.errors.push(
           `Could not apply a custom filter as "${rule.condition.regexFilter}" is a not supported regexp due to: ${reason}`,
         );
-        result.rules.splice(index, 1);
+        continue;
       }
     }
+
+    rules.push(rule);
   }
 
-  return result;
+  return { ...result, rules };
 }
 
 let offscreenTimeout = null;

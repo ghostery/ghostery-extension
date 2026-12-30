@@ -39,30 +39,23 @@ export async function updateDNRRules(dnrRules) {
     );
   }
 
+  const addRules = dnrRules.map((rule, index) => ({
+    ...rule,
+    id: CUSTOM_FILTERS_ID_RANGE.start + index,
+  }));
+
   const removeRuleIds = await getDynamicRulesIds(CUSTOM_FILTERS_ID_RANGE);
 
-  if (removeRuleIds.length) {
-    await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds });
-  }
+  if (removeRuleIds.length || addRules.length) {
+    // One update is atomic, so when the new rules are rejected, the previous ones stay in place
+    await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
 
-  if (dnrRules.length) {
-    dnrRules = dnrRules.map((rule, index) => ({
-      ...rule,
-      id: CUSTOM_FILTERS_ID_RANGE.start + index,
-    }));
+    console.info(`[custom filters] DNR updated with rules: ${addRules.length}`);
+    if (__DEBUG__) console.info(`[custom filters] DNR rules: `, addRules);
 
-    await chrome.declarativeNetRequest.updateDynamicRules({
-      addRules: dnrRules,
-    });
-
-    console.info(`[custom filters] DNR updated with rules: ${dnrRules.length}`);
-    if (__DEBUG__) console.info(`[custom filters] DNR rules: `, dnrRules);
-  }
-
-  if (removeRuleIds.length || dnrRules.length) {
     // Reload redirect protection rules to include custom filters changes
     await updateRedirectProtectionRules(await store.resolve(Options));
   }
 
-  return dnrRules;
+  return addRules;
 }

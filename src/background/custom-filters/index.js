@@ -15,6 +15,7 @@ import { parseFilters, FilterType } from '@ghostery/adblocker';
 
 import { isWebkit } from '/utils/browser-info.js';
 import convert from '/utils/dnr-converter.js';
+import { CUSTOM_FILTERS_ID_RANGE, getDynamicRulesIds } from '/utils/dnr.js';
 import * as engines from '/utils/engines.js';
 import * as OptionsObserver from '/utils/options-observer.js';
 import { isUserScriptsSupported } from '/utils/user-scripts.js';
@@ -206,6 +207,9 @@ async function rebuildCustomFilters({ trustedScriptlets, filterLists }) {
       dnrRules = await updateDNRRules(rules);
     } catch (e) {
       errors.push(e.message);
+
+      // The update can fail before or after the rules are replaced, so count those in place
+      dnrRules = await getDynamicRulesIds(CUSTOM_FILTERS_ID_RANGE);
     }
   }
 

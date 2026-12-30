@@ -85,19 +85,20 @@ async function updateDistractions(distractions) {
   }
 
   if (__CHROMIUM__) {
-    const removeRuleIds = await getDynamicRulesIds(DISTRACTIONS_ID_RANGE);
-    if (removeRuleIds.length) {
-      await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds });
-    }
-
+    let addRules = [];
     if (networkFilters.length) {
       const { rules } = await convert(networkFilters.map((f) => f.rawLine));
-      const dnrRules = rules.map((rule, index) => ({
+      addRules = rules.map((rule, index) => ({
         ...rule,
         id: DISTRACTIONS_ID_RANGE.start + index,
       }));
-      await chrome.declarativeNetRequest.updateDynamicRules({ addRules: dnrRules });
-      console.info(`[distractions] DNR updated with ${dnrRules.length} rule(s)`);
+    }
+    const removeRuleIds = await getDynamicRulesIds(DISTRACTIONS_ID_RANGE);
+
+    if (removeRuleIds.length || addRules.length) {
+      // One update is atomic, so when the new rules are rejected, the previous ones stay in place
+      await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
+      console.info(`[distractions] DNR updated with ${addRules.length} rule(s)`);
     }
   }
 
