@@ -19,7 +19,7 @@ import { BECOME_A_CONTRIBUTOR_PAGE_URL } from '/utils/urls.js';
 export default {
   options: store(Options),
   render: ({ options }) => html`
-    <template layout="grid grow">
+    <template layout="column grow">
       <ui-header>
         <ui-text type="label-m">Menu</ui-text>
         <ui-action slot="actions">
