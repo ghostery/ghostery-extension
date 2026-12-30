@@ -44,7 +44,7 @@
     "web-ext": "^10.10.0"
   },
   "dependencies": {
-    "@duckduckgo/autoconsent": "^19.5.0",
+    "@duckduckgo/autoconsent": "^19.6.0",
     "@ghostery/adblocker": "^2.20.3",
     "@ghostery/adblocker-content": "^2.20.2",
     "@ghostery/adblocker-extended-selectors": "^2.20.2",
@@ -53,7 +53,7 @@
     "@ghostery/scriptlets": "github:ghostery/scriptlets",
     "@ghostery/urlfilter2dnr": "^2.1.2",
     "@github/relative-time-element": "^5.5.0",
-    "@sentry/browser": "^11.29.0",
+    "@sentry/browser": "^11.30.0",
     "@whotracksme/reporting": "^12.2.0",
     "apexsankey": "github:ghostery/apexsankey",
     "bowser": "^2.15.1",
@@ -62,7 +62,7 @@
     "idb": "^8.0.4",
     "lottie-web": "^5.13.0",
     "minixxh": "^0.4.0",
-    "plotly.js-basic-dist": "^4.3.1",
+    "plotly.js-basic-dist": "^4.4.0",
     "tldts-experimental": "^7.6.10"
   },
   "overrides": {
