@@ -25,16 +25,7 @@ import Success from './success.js';
 import Modes from './modes.js';
 
 function acceptTerms(host, event) {
-  router.resolve(
-    event,
-    store.set(Options, {
-      terms: true,
-      feedback: host.feedback,
-      // Engines are initialized for the first time from CDN after onboarding,
-      // so we need to update the timestamp to current time
-      filtersUpdatedAt: Date.now(),
-    }),
-  );
+  router.resolve(event, store.set(Options, { terms: true, feedback: host.feedback }));
 }
 
 function uninstall(host, event) {
